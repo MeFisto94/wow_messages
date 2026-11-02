@@ -340189,8 +340189,8 @@
             },
             "file_info": {
               "file_name": "wow_message_parser/wowm/world/item/cmsg_use_item.wowm",
-              "start_position": 61,
-              "end_position": 79
+              "start_position": 60,
+              "end_position": 78
             }
           }
         ],
@@ -341383,8 +341383,8 @@
         },
         "sizes": {
           "constant_sized": false,
-          "minimum_size": 25,
-          "maximum_size": 433
+          "minimum_size": 24,
+          "maximum_size": 432
         },
         "members": [
           {
@@ -341406,21 +341406,6 @@
             "struct_member_tag": "Definition",
             "struct_member_content": {
               "name": "bag_slot",
-              "data_type": {
-                "data_type_tag": "Integer",
-                "integer_type": "U8"
-              },
-              "constant_value": null,
-              "used_as_size_in": null,
-              "size_of_fields_before_size": null,
-              "used_in_if": false,
-              "tags": {}
-            }
-          },
-          {
-            "struct_member_tag": "Definition",
-            "struct_member_content": {
-              "name": "spell_index",
               "data_type": {
                 "data_type_tag": "Integer",
                 "integer_type": "U8"
@@ -343788,7 +343773,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/item/cmsg_use_item.wowm",
           "start_position": 36,
-          "end_position": 59
+          "end_position": 58
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -343801,11 +343786,6 @@
           },
           {
             "name": "bag_slot",
-            "is_elseif_flag": false,
-            "enum_part_of_separate_statements": false
-          },
-          {
-            "name": "spell_index",
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false
           },
