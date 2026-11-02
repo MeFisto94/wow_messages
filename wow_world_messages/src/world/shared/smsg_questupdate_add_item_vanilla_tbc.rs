@@ -68,9 +68,6 @@ impl crate::vanilla::ServerMessage for SMSG_QUESTUPDATE_ADD_ITEM {}
 #[cfg(feature = "tbc")]
 impl crate::tbc::ServerMessage for SMSG_QUESTUPDATE_ADD_ITEM {}
 
-#[cfg(feature = "wrath")]
-impl crate::wrath::ServerMessage for SMSG_QUESTUPDATE_ADD_ITEM {}
-
 #[cfg(all(feature = "vanilla", test))]
 mod test_vanilla {
     #![allow(clippy::missing_const_for_fn)]
@@ -91,7 +88,7 @@ mod test_vanilla {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/quest/smsg_questupdate_add_item.wowm` line 10.
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_questupdate_add_item.wowm` line 15.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn smsg_questupdate_add_item0() {
@@ -111,7 +108,7 @@ mod test_vanilla {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/quest/smsg_questupdate_add_item.wowm` line 10.
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_questupdate_add_item.wowm` line 15.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_smsg_questupdate_add_item0() {
@@ -131,7 +128,7 @@ mod test_vanilla {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/quest/smsg_questupdate_add_item.wowm` line 10.
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_questupdate_add_item.wowm` line 15.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_smsg_questupdate_add_item0() {
@@ -173,7 +170,7 @@ mod test_tbc {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/quest/smsg_questupdate_add_item.wowm` line 10.
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_questupdate_add_item.wowm` line 15.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn smsg_questupdate_add_item0() {
@@ -193,7 +190,7 @@ mod test_tbc {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/quest/smsg_questupdate_add_item.wowm` line 10.
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_questupdate_add_item.wowm` line 15.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_smsg_questupdate_add_item0() {
@@ -213,89 +210,7 @@ mod test_tbc {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/quest/smsg_questupdate_add_item.wowm` line 10.
-    #[cfg(feature = "async-std")]
-    #[cfg_attr(feature = "async-std", async_std::test)]
-    async fn astd_smsg_questupdate_add_item0() {
-        let expected = expected0();
-        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
-        let t = match t {
-            ServerOpcodeMessage::SMSG_QUESTUPDATE_ADD_ITEM(t) => t,
-            opcode => panic!("incorrect opcode. Expected SMSG_QUESTUPDATE_ADD_ITEM, got {opcode:#?}"),
-        };
-
-        assert_eq!(&t, &expected);
-        assert_eq!(8 + HEADER_SIZE, RAW0.len());
-
-        let mut dest = Vec::with_capacity(RAW0.len());
-        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
-
-        assert_eq!(dest, RAW0);
-    }
-
-}
-
-#[cfg(all(feature = "wrath", test))]
-mod test_wrath {
-    #![allow(clippy::missing_const_for_fn)]
-    use super::*;
-    use super::super::*;
-    use crate::wrath::opcodes::ServerOpcodeMessage;
-    use crate::wrath::*;
-
-    const HEADER_SIZE: usize = 2 + 2;
-    const RAW0: [u8; 12] = [ 0x00, 0x0A, 0x9A, 0x01, 0xEE, 0x02, 0x00, 0x00, 0x01,
-         0x00, 0x00, 0x00, ];
-
-    pub(crate) fn expected0() -> SMSG_QUESTUPDATE_ADD_ITEM {
-        SMSG_QUESTUPDATE_ADD_ITEM {
-            required_item_id: 0x2EE,
-            items_required: 0x1,
-        }
-
-    }
-
-    // Generated from `wow_message_parser/wowm/world/quest/smsg_questupdate_add_item.wowm` line 10.
-    #[cfg(feature = "sync")]
-    #[cfg_attr(feature = "sync", test)]
-    fn smsg_questupdate_add_item0() {
-        let expected = expected0();
-        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
-        let t = match t {
-            ServerOpcodeMessage::SMSG_QUESTUPDATE_ADD_ITEM(t) => t,
-            opcode => panic!("incorrect opcode. Expected SMSG_QUESTUPDATE_ADD_ITEM, got {opcode:#?}"),
-        };
-
-        assert_eq!(&t, &expected);
-        assert_eq!(8 + HEADER_SIZE, RAW0.len());
-
-        let mut dest = Vec::with_capacity(RAW0.len());
-        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
-
-        assert_eq!(dest, RAW0);
-    }
-
-    // Generated from `wow_message_parser/wowm/world/quest/smsg_questupdate_add_item.wowm` line 10.
-    #[cfg(feature = "tokio")]
-    #[cfg_attr(feature = "tokio", tokio::test)]
-    async fn tokio_smsg_questupdate_add_item0() {
-        let expected = expected0();
-        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
-        let t = match t {
-            ServerOpcodeMessage::SMSG_QUESTUPDATE_ADD_ITEM(t) => t,
-            opcode => panic!("incorrect opcode. Expected SMSG_QUESTUPDATE_ADD_ITEM, got {opcode:#?}"),
-        };
-
-        assert_eq!(&t, &expected);
-        assert_eq!(8 + HEADER_SIZE, RAW0.len());
-
-        let mut dest = Vec::with_capacity(RAW0.len());
-        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
-
-        assert_eq!(dest, RAW0);
-    }
-
-    // Generated from `wow_message_parser/wowm/world/quest/smsg_questupdate_add_item.wowm` line 10.
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_questupdate_add_item.wowm` line 15.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_smsg_questupdate_add_item0() {

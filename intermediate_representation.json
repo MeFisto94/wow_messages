@@ -33424,7 +33424,30 @@
       "object_type": "Player",
       "name": "QUEST_LOG_1_3",
       "offset": 160,
-      "size": 2,
+      "size": 1,
+      "data_type": {
+        "update_mask_type_tag": "TwoShort",
+        "content": {
+          "first": {
+            "name": "a",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          },
+          "second": {
+            "name": "b",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          }
+        }
+      }
+    },
+    {
+      "object_type": "Player",
+      "name": "QUEST_LOG_1_3_2",
+      "offset": 161,
+      "size": 1,
       "data_type": {
         "update_mask_type_tag": "TwoShort",
         "content": {
@@ -33474,7 +33497,30 @@
       "object_type": "Player",
       "name": "QUEST_LOG_2_3",
       "offset": 165,
-      "size": 2,
+      "size": 1,
+      "data_type": {
+        "update_mask_type_tag": "TwoShort",
+        "content": {
+          "first": {
+            "name": "a",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          },
+          "second": {
+            "name": "b",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          }
+        }
+      }
+    },
+    {
+      "object_type": "Player",
+      "name": "QUEST_LOG_2_3_2",
+      "offset": 166,
+      "size": 1,
       "data_type": {
         "update_mask_type_tag": "TwoShort",
         "content": {
@@ -33524,7 +33570,30 @@
       "object_type": "Player",
       "name": "QUEST_LOG_3_3",
       "offset": 170,
-      "size": 2,
+      "size": 1,
+      "data_type": {
+        "update_mask_type_tag": "TwoShort",
+        "content": {
+          "first": {
+            "name": "a",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          },
+          "second": {
+            "name": "b",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          }
+        }
+      }
+    },
+    {
+      "object_type": "Player",
+      "name": "QUEST_LOG_3_3_2",
+      "offset": 171,
+      "size": 1,
       "data_type": {
         "update_mask_type_tag": "TwoShort",
         "content": {
@@ -33574,7 +33643,30 @@
       "object_type": "Player",
       "name": "QUEST_LOG_4_3",
       "offset": 175,
-      "size": 2,
+      "size": 1,
+      "data_type": {
+        "update_mask_type_tag": "TwoShort",
+        "content": {
+          "first": {
+            "name": "a",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          },
+          "second": {
+            "name": "b",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          }
+        }
+      }
+    },
+    {
+      "object_type": "Player",
+      "name": "QUEST_LOG_4_3_2",
+      "offset": 176,
+      "size": 1,
       "data_type": {
         "update_mask_type_tag": "TwoShort",
         "content": {
@@ -33624,7 +33716,30 @@
       "object_type": "Player",
       "name": "QUEST_LOG_5_3",
       "offset": 180,
-      "size": 2,
+      "size": 1,
+      "data_type": {
+        "update_mask_type_tag": "TwoShort",
+        "content": {
+          "first": {
+            "name": "a",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          },
+          "second": {
+            "name": "b",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          }
+        }
+      }
+    },
+    {
+      "object_type": "Player",
+      "name": "QUEST_LOG_5_3_2",
+      "offset": 181,
+      "size": 1,
       "data_type": {
         "update_mask_type_tag": "TwoShort",
         "content": {
@@ -33674,7 +33789,30 @@
       "object_type": "Player",
       "name": "QUEST_LOG_6_3",
       "offset": 185,
-      "size": 2,
+      "size": 1,
+      "data_type": {
+        "update_mask_type_tag": "TwoShort",
+        "content": {
+          "first": {
+            "name": "a",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          },
+          "second": {
+            "name": "b",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          }
+        }
+      }
+    },
+    {
+      "object_type": "Player",
+      "name": "QUEST_LOG_6_3_2",
+      "offset": 186,
+      "size": 1,
       "data_type": {
         "update_mask_type_tag": "TwoShort",
         "content": {
@@ -33724,7 +33862,30 @@
       "object_type": "Player",
       "name": "QUEST_LOG_7_3",
       "offset": 190,
-      "size": 2,
+      "size": 1,
+      "data_type": {
+        "update_mask_type_tag": "TwoShort",
+        "content": {
+          "first": {
+            "name": "a",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          },
+          "second": {
+            "name": "b",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          }
+        }
+      }
+    },
+    {
+      "object_type": "Player",
+      "name": "QUEST_LOG_7_3_2",
+      "offset": 191,
+      "size": 1,
       "data_type": {
         "update_mask_type_tag": "TwoShort",
         "content": {
@@ -33774,7 +33935,30 @@
       "object_type": "Player",
       "name": "QUEST_LOG_8_3",
       "offset": 195,
-      "size": 2,
+      "size": 1,
+      "data_type": {
+        "update_mask_type_tag": "TwoShort",
+        "content": {
+          "first": {
+            "name": "a",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          },
+          "second": {
+            "name": "b",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          }
+        }
+      }
+    },
+    {
+      "object_type": "Player",
+      "name": "QUEST_LOG_8_3_2",
+      "offset": 196,
+      "size": 1,
       "data_type": {
         "update_mask_type_tag": "TwoShort",
         "content": {
@@ -33824,7 +34008,30 @@
       "object_type": "Player",
       "name": "QUEST_LOG_9_3",
       "offset": 200,
-      "size": 2,
+      "size": 1,
+      "data_type": {
+        "update_mask_type_tag": "TwoShort",
+        "content": {
+          "first": {
+            "name": "a",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          },
+          "second": {
+            "name": "b",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          }
+        }
+      }
+    },
+    {
+      "object_type": "Player",
+      "name": "QUEST_LOG_9_3_2",
+      "offset": 201,
+      "size": 1,
       "data_type": {
         "update_mask_type_tag": "TwoShort",
         "content": {
@@ -33874,7 +34081,30 @@
       "object_type": "Player",
       "name": "QUEST_LOG_10_3",
       "offset": 205,
-      "size": 2,
+      "size": 1,
+      "data_type": {
+        "update_mask_type_tag": "TwoShort",
+        "content": {
+          "first": {
+            "name": "a",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          },
+          "second": {
+            "name": "b",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          }
+        }
+      }
+    },
+    {
+      "object_type": "Player",
+      "name": "QUEST_LOG_10_3_2",
+      "offset": 206,
+      "size": 1,
       "data_type": {
         "update_mask_type_tag": "TwoShort",
         "content": {
@@ -33924,7 +34154,30 @@
       "object_type": "Player",
       "name": "QUEST_LOG_11_3",
       "offset": 210,
-      "size": 2,
+      "size": 1,
+      "data_type": {
+        "update_mask_type_tag": "TwoShort",
+        "content": {
+          "first": {
+            "name": "a",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          },
+          "second": {
+            "name": "b",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          }
+        }
+      }
+    },
+    {
+      "object_type": "Player",
+      "name": "QUEST_LOG_11_3_2",
+      "offset": 211,
+      "size": 1,
       "data_type": {
         "update_mask_type_tag": "TwoShort",
         "content": {
@@ -33974,7 +34227,30 @@
       "object_type": "Player",
       "name": "QUEST_LOG_12_3",
       "offset": 215,
-      "size": 2,
+      "size": 1,
+      "data_type": {
+        "update_mask_type_tag": "TwoShort",
+        "content": {
+          "first": {
+            "name": "a",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          },
+          "second": {
+            "name": "b",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          }
+        }
+      }
+    },
+    {
+      "object_type": "Player",
+      "name": "QUEST_LOG_12_3_2",
+      "offset": 216,
+      "size": 1,
       "data_type": {
         "update_mask_type_tag": "TwoShort",
         "content": {
@@ -34024,7 +34300,30 @@
       "object_type": "Player",
       "name": "QUEST_LOG_13_3",
       "offset": 220,
-      "size": 2,
+      "size": 1,
+      "data_type": {
+        "update_mask_type_tag": "TwoShort",
+        "content": {
+          "first": {
+            "name": "a",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          },
+          "second": {
+            "name": "b",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          }
+        }
+      }
+    },
+    {
+      "object_type": "Player",
+      "name": "QUEST_LOG_13_3_2",
+      "offset": 221,
+      "size": 1,
       "data_type": {
         "update_mask_type_tag": "TwoShort",
         "content": {
@@ -34074,7 +34373,30 @@
       "object_type": "Player",
       "name": "QUEST_LOG_14_3",
       "offset": 225,
-      "size": 2,
+      "size": 1,
+      "data_type": {
+        "update_mask_type_tag": "TwoShort",
+        "content": {
+          "first": {
+            "name": "a",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          },
+          "second": {
+            "name": "b",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          }
+        }
+      }
+    },
+    {
+      "object_type": "Player",
+      "name": "QUEST_LOG_14_3_2",
+      "offset": 226,
+      "size": 1,
       "data_type": {
         "update_mask_type_tag": "TwoShort",
         "content": {
@@ -34124,7 +34446,30 @@
       "object_type": "Player",
       "name": "QUEST_LOG_15_3",
       "offset": 230,
-      "size": 2,
+      "size": 1,
+      "data_type": {
+        "update_mask_type_tag": "TwoShort",
+        "content": {
+          "first": {
+            "name": "a",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          },
+          "second": {
+            "name": "b",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          }
+        }
+      }
+    },
+    {
+      "object_type": "Player",
+      "name": "QUEST_LOG_15_3_2",
+      "offset": 231,
+      "size": 1,
       "data_type": {
         "update_mask_type_tag": "TwoShort",
         "content": {
@@ -34174,7 +34519,30 @@
       "object_type": "Player",
       "name": "QUEST_LOG_16_3",
       "offset": 235,
-      "size": 2,
+      "size": 1,
+      "data_type": {
+        "update_mask_type_tag": "TwoShort",
+        "content": {
+          "first": {
+            "name": "a",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          },
+          "second": {
+            "name": "b",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          }
+        }
+      }
+    },
+    {
+      "object_type": "Player",
+      "name": "QUEST_LOG_16_3_2",
+      "offset": 236,
+      "size": 1,
       "data_type": {
         "update_mask_type_tag": "TwoShort",
         "content": {
@@ -34224,7 +34592,30 @@
       "object_type": "Player",
       "name": "QUEST_LOG_17_3",
       "offset": 240,
-      "size": 2,
+      "size": 1,
+      "data_type": {
+        "update_mask_type_tag": "TwoShort",
+        "content": {
+          "first": {
+            "name": "a",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          },
+          "second": {
+            "name": "b",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          }
+        }
+      }
+    },
+    {
+      "object_type": "Player",
+      "name": "QUEST_LOG_17_3_2",
+      "offset": 241,
+      "size": 1,
       "data_type": {
         "update_mask_type_tag": "TwoShort",
         "content": {
@@ -34274,7 +34665,30 @@
       "object_type": "Player",
       "name": "QUEST_LOG_18_3",
       "offset": 245,
-      "size": 2,
+      "size": 1,
+      "data_type": {
+        "update_mask_type_tag": "TwoShort",
+        "content": {
+          "first": {
+            "name": "a",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          },
+          "second": {
+            "name": "b",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          }
+        }
+      }
+    },
+    {
+      "object_type": "Player",
+      "name": "QUEST_LOG_18_3_2",
+      "offset": 246,
+      "size": 1,
       "data_type": {
         "update_mask_type_tag": "TwoShort",
         "content": {
@@ -34324,7 +34738,30 @@
       "object_type": "Player",
       "name": "QUEST_LOG_19_3",
       "offset": 250,
-      "size": 2,
+      "size": 1,
+      "data_type": {
+        "update_mask_type_tag": "TwoShort",
+        "content": {
+          "first": {
+            "name": "a",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          },
+          "second": {
+            "name": "b",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          }
+        }
+      }
+    },
+    {
+      "object_type": "Player",
+      "name": "QUEST_LOG_19_3_2",
+      "offset": 251,
+      "size": 1,
       "data_type": {
         "update_mask_type_tag": "TwoShort",
         "content": {
@@ -34374,7 +34811,30 @@
       "object_type": "Player",
       "name": "QUEST_LOG_20_3",
       "offset": 255,
-      "size": 2,
+      "size": 1,
+      "data_type": {
+        "update_mask_type_tag": "TwoShort",
+        "content": {
+          "first": {
+            "name": "a",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          },
+          "second": {
+            "name": "b",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          }
+        }
+      }
+    },
+    {
+      "object_type": "Player",
+      "name": "QUEST_LOG_20_3_2",
+      "offset": 256,
+      "size": 1,
       "data_type": {
         "update_mask_type_tag": "TwoShort",
         "content": {
@@ -34424,7 +34884,30 @@
       "object_type": "Player",
       "name": "QUEST_LOG_21_3",
       "offset": 260,
-      "size": 2,
+      "size": 1,
+      "data_type": {
+        "update_mask_type_tag": "TwoShort",
+        "content": {
+          "first": {
+            "name": "a",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          },
+          "second": {
+            "name": "b",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          }
+        }
+      }
+    },
+    {
+      "object_type": "Player",
+      "name": "QUEST_LOG_21_3_2",
+      "offset": 261,
+      "size": 1,
       "data_type": {
         "update_mask_type_tag": "TwoShort",
         "content": {
@@ -34474,7 +34957,30 @@
       "object_type": "Player",
       "name": "QUEST_LOG_22_3",
       "offset": 265,
-      "size": 2,
+      "size": 1,
+      "data_type": {
+        "update_mask_type_tag": "TwoShort",
+        "content": {
+          "first": {
+            "name": "a",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          },
+          "second": {
+            "name": "b",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          }
+        }
+      }
+    },
+    {
+      "object_type": "Player",
+      "name": "QUEST_LOG_22_3_2",
+      "offset": 266,
+      "size": 1,
       "data_type": {
         "update_mask_type_tag": "TwoShort",
         "content": {
@@ -34524,7 +35030,30 @@
       "object_type": "Player",
       "name": "QUEST_LOG_23_3",
       "offset": 270,
-      "size": 2,
+      "size": 1,
+      "data_type": {
+        "update_mask_type_tag": "TwoShort",
+        "content": {
+          "first": {
+            "name": "a",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          },
+          "second": {
+            "name": "b",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          }
+        }
+      }
+    },
+    {
+      "object_type": "Player",
+      "name": "QUEST_LOG_23_3_2",
+      "offset": 271,
+      "size": 1,
       "data_type": {
         "update_mask_type_tag": "TwoShort",
         "content": {
@@ -34574,7 +35103,30 @@
       "object_type": "Player",
       "name": "QUEST_LOG_24_3",
       "offset": 275,
-      "size": 2,
+      "size": 1,
+      "data_type": {
+        "update_mask_type_tag": "TwoShort",
+        "content": {
+          "first": {
+            "name": "a",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          },
+          "second": {
+            "name": "b",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          }
+        }
+      }
+    },
+    {
+      "object_type": "Player",
+      "name": "QUEST_LOG_24_3_2",
+      "offset": 276,
+      "size": 1,
       "data_type": {
         "update_mask_type_tag": "TwoShort",
         "content": {
@@ -34624,7 +35176,30 @@
       "object_type": "Player",
       "name": "QUEST_LOG_25_3",
       "offset": 280,
-      "size": 2,
+      "size": 1,
+      "data_type": {
+        "update_mask_type_tag": "TwoShort",
+        "content": {
+          "first": {
+            "name": "a",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          },
+          "second": {
+            "name": "b",
+            "inner_type": {
+              "two_short_type_tag": "Short"
+            }
+          }
+        }
+      }
+    },
+    {
+      "object_type": "Player",
+      "name": "QUEST_LOG_25_3_2",
+      "offset": 281,
+      "size": 1,
       "data_type": {
         "update_mask_type_tag": "TwoShort",
         "content": {
@@ -306449,8 +307024,8 @@
             },
             "file_info": {
               "file_name": "wow_message_parser/wowm/world/quest/smsg_quest_query_response.wowm",
-              "start_position": 153,
-              "end_position": 356
+              "start_position": 154,
+              "end_position": 357
             }
           }
         ],
@@ -307714,8 +308289,8 @@
         },
         "sizes": {
           "constant_sized": false,
-          "minimum_size": 405,
-          "maximum_size": 37260
+          "minimum_size": 381,
+          "maximum_size": 37236
         },
         "members": [
           {
@@ -308813,14 +309388,14 @@
                 "inner_type": {
                   "array_type_tag": "Struct",
                   "struct_data": {
-                    "name": "QuestItemRequirement",
+                    "name": "QuestItemReward",
                     "object_type": {
                       "container_type_tag": "Struct"
                     },
                     "sizes": {
                       "constant_sized": true,
-                      "minimum_size": 12,
-                      "maximum_size": 12
+                      "minimum_size": 8,
+                      "maximum_size": 8
                     },
                     "members": [
                       {
@@ -308841,21 +309416,6 @@
                         "struct_member_tag": "Definition",
                         "struct_member_content": {
                           "name": "item_count",
-                          "data_type": {
-                            "data_type_tag": "Integer",
-                            "integer_type": "U32"
-                          },
-                          "constant_value": null,
-                          "used_as_size_in": null,
-                          "size_of_fields_before_size": null,
-                          "used_in_if": false,
-                          "tags": {}
-                        }
-                      },
-                      {
-                        "struct_member_tag": "Definition",
-                        "struct_member_content": {
-                          "name": "item_display_id",
                           "data_type": {
                             "data_type_tag": "Integer",
                             "integer_type": "U32"
@@ -308898,9 +309458,9 @@
                     },
                     "tests": [],
                     "file_info": {
-                      "file_name": "wow_message_parser/wowm/world/quest/smsg_questgiver_request_item.wowm",
-                      "start_position": 1,
-                      "end_position": 7
+                      "file_name": "wow_message_parser/wowm/world/quest/quest_common.wowm",
+                      "start_position": 134,
+                      "end_position": 139
                     },
                     "only_has_io_error": true,
                     "has_manual_size_field": false,
@@ -308913,11 +309473,6 @@
                       },
                       {
                         "name": "item_count",
-                        "is_elseif_flag": false,
-                        "enum_part_of_separate_statements": false
-                      },
-                      {
-                        "name": "item_display_id",
                         "is_elseif_flag": false,
                         "enum_part_of_separate_statements": false
                       }
@@ -308935,7 +309490,9 @@
               "used_as_size_in": null,
               "size_of_fields_before_size": null,
               "used_in_if": false,
-              "tags": {}
+              "tags": {
+                "comment": "Item and count, without the display id the other quest messages send."
+              }
             }
           },
           {
@@ -308981,7 +309538,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/quest/smsg_quest_query_response.wowm",
           "start_position": 93,
-          "end_position": 151
+          "end_position": 152
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -585645,12 +586202,6 @@
                   "minor": null,
                   "patch": null,
                   "build": null
-                },
-                {
-                  "major": 3,
-                  "minor": null,
-                  "patch": null,
-                  "build": null
                 }
               ]
             }
@@ -585715,8 +586266,8 @@
             },
             "file_info": {
               "file_name": "wow_message_parser/wowm/world/quest/smsg_questupdate_add_item.wowm",
-              "start_position": 10,
-              "end_position": 20
+              "start_position": 15,
+              "end_position": 25
             }
           }
         ],
@@ -585740,6 +586291,47 @@
             "enum_part_of_separate_statements": false
           }
         ],
+        "optional": null
+      },
+      {
+        "name": "SMSG_QUESTUPDATE_ADD_ITEM",
+        "object_type": {
+          "container_type_tag": "SMsg",
+          "opcode": 410
+        },
+        "sizes": {
+          "constant_sized": true,
+          "minimum_size": 0,
+          "maximum_size": 0
+        },
+        "members": [],
+        "tags": {
+          "comment": "azerothcore and trinitycore send it empty, with both fields commented out.",
+          "version": {
+            "version_type_tag": "world",
+            "version_type": {
+              "world_version_tag": "specific",
+              "versions": [
+                {
+                  "major": 3,
+                  "minor": 3,
+                  "patch": 5,
+                  "build": null
+                }
+              ]
+            }
+          }
+        },
+        "tests": [],
+        "file_info": {
+          "file_name": "wow_message_parser/wowm/world/quest/smsg_questupdate_add_item.wowm",
+          "start_position": 11,
+          "end_position": 13
+        },
+        "only_has_io_error": true,
+        "has_manual_size_field": false,
+        "manual_size_subtraction": null,
+        "prepared_objects": [],
         "optional": null
       },
       {

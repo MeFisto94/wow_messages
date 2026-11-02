@@ -4,7 +4,12 @@ smsg SMSG_QUESTUPDATE_ADD_ITEM = 0x019A {
         valid_range = "0 63";
     }
 } {
-    versions = "1 2 3";
+    versions = "1 2";
+}
+
+/// azerothcore and trinitycore send it empty, with both fields commented out.
+smsg SMSG_QUESTUPDATE_ADD_ITEM = 0x019A {} {
+    versions = "3.3.5";
 }
 
 test SMSG_QUESTUPDATE_ADD_ITEM {

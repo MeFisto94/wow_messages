@@ -280,7 +280,7 @@ smsg SMSG_QUEST_QUERY_RESPONSE = 0x005D {
     CString end_text;
     CString completed_text;
     QuestObjective[4] objectives;
-    QuestItemRequirement[6] item_requirements;
+    QuestItemReward[6] item_requirements;
     CString[4] objective_texts;
 }
 ```
@@ -339,6 +339,6 @@ SMSG have a header of 4 bytes.
 | - | - / - | CString | end_text |  |
 | - | - / - | CString | completed_text |  |
 | - | 64 / - | [QuestObjective](questobjective.md)[4] | objectives |  |
-| - | 72 / - | [QuestItemRequirement](questitemrequirement.md)[6] | item_requirements |  |
+| - | 48 / - | [QuestItemReward](questitemreward.md)[6] | item_requirements | Item and count, without the display id the other quest messages send. |
 | - | ? / - | CString[4] | objective_texts |  |
 
