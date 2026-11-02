@@ -1,9 +1,13 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_QUESTUPDATE_ADD_ITEM = 0x019A {
     u32 required_item_id;
     u32 items_required {
         valid_range = "0 63";
     }
+} {
+    versions = "1 2";
 }
 
+/// azerothcore and trinitycore send it empty, with both fields commented out.
+smsg SMSG_QUESTUPDATE_ADD_ITEM = 0x019A {} {
+    versions = "3.3.5";
+}

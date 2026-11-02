@@ -7789,7 +7789,7 @@ pub enum ServerOpcodeMessage {
     SMSG_QUESTUPDATE_FAILEDTIMER(SMSG_QUESTUPDATE_FAILEDTIMER),
     SMSG_QUESTUPDATE_COMPLETE(SMSG_QUESTUPDATE_COMPLETE),
     SMSG_QUESTUPDATE_ADD_KILL(Box<SMSG_QUESTUPDATE_ADD_KILL>),
-    SMSG_QUESTUPDATE_ADD_ITEM(SMSG_QUESTUPDATE_ADD_ITEM),
+    SMSG_QUESTUPDATE_ADD_ITEM,
     SMSG_QUEST_CONFIRM_ACCEPT(Box<SMSG_QUEST_CONFIRM_ACCEPT>),
     SMSG_LIST_INVENTORY(Box<SMSG_LIST_INVENTORY>),
     SMSG_SELL_ITEM(Box<SMSG_SELL_ITEM>),
@@ -8313,7 +8313,7 @@ impl ServerOpcodeMessage {
             0x0197 => Ok(Self::SMSG_QUESTUPDATE_FAILEDTIMER(<SMSG_QUESTUPDATE_FAILEDTIMER as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x0198 => Ok(Self::SMSG_QUESTUPDATE_COMPLETE(<SMSG_QUESTUPDATE_COMPLETE as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x0199 => Ok(Self::SMSG_QUESTUPDATE_ADD_KILL(Box::new(<SMSG_QUESTUPDATE_ADD_KILL as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
-            0x019A => Ok(Self::SMSG_QUESTUPDATE_ADD_ITEM(<SMSG_QUESTUPDATE_ADD_ITEM as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
+            0x019A => crate::util::assert_empty(body_size, opcode, "SMSG_QUESTUPDATE_ADD_ITEM").map(|_| Self::SMSG_QUESTUPDATE_ADD_ITEM),
             0x019C => Ok(Self::SMSG_QUEST_CONFIRM_ACCEPT(Box::new(<SMSG_QUEST_CONFIRM_ACCEPT as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x019F => Ok(Self::SMSG_LIST_INVENTORY(Box::new(<SMSG_LIST_INVENTORY as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x01A1 => Ok(Self::SMSG_SELL_ITEM(Box::new(<SMSG_SELL_ITEM as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
@@ -8986,7 +8986,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_QUESTUPDATE_FAILEDTIMER(c) => c.write_encrypted_server(w, e),
             Self::SMSG_QUESTUPDATE_COMPLETE(c) => c.write_encrypted_server(w, e),
             Self::SMSG_QUESTUPDATE_ADD_KILL(c) => c.write_encrypted_server(w, e),
-            Self::SMSG_QUESTUPDATE_ADD_ITEM(c) => c.write_encrypted_server(w, e),
+            Self::SMSG_QUESTUPDATE_ADD_ITEM => SMSG_QUESTUPDATE_ADD_ITEM{}.write_encrypted_server(w, e),
             Self::SMSG_QUEST_CONFIRM_ACCEPT(c) => c.write_encrypted_server(w, e),
             Self::SMSG_LIST_INVENTORY(c) => c.write_encrypted_server(w, e),
             Self::SMSG_SELL_ITEM(c) => c.write_encrypted_server(w, e),
@@ -9511,7 +9511,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_QUESTUPDATE_FAILEDTIMER(c) => c.write_unencrypted_server(w),
             Self::SMSG_QUESTUPDATE_COMPLETE(c) => c.write_unencrypted_server(w),
             Self::SMSG_QUESTUPDATE_ADD_KILL(c) => c.write_unencrypted_server(w),
-            Self::SMSG_QUESTUPDATE_ADD_ITEM(c) => c.write_unencrypted_server(w),
+            Self::SMSG_QUESTUPDATE_ADD_ITEM => SMSG_QUESTUPDATE_ADD_ITEM{}.write_unencrypted_server(w),
             Self::SMSG_QUEST_CONFIRM_ACCEPT(c) => c.write_unencrypted_server(w),
             Self::SMSG_LIST_INVENTORY(c) => c.write_unencrypted_server(w),
             Self::SMSG_SELL_ITEM(c) => c.write_unencrypted_server(w),
@@ -10036,7 +10036,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_QUESTUPDATE_FAILEDTIMER(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_QUESTUPDATE_COMPLETE(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_QUESTUPDATE_ADD_KILL(c) => c.tokio_write_encrypted_server(w, e).await,
-            Self::SMSG_QUESTUPDATE_ADD_ITEM(c) => c.tokio_write_encrypted_server(w, e).await,
+            Self::SMSG_QUESTUPDATE_ADD_ITEM => SMSG_QUESTUPDATE_ADD_ITEM{}.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_QUEST_CONFIRM_ACCEPT(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_LIST_INVENTORY(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_SELL_ITEM(c) => c.tokio_write_encrypted_server(w, e).await,
@@ -10561,7 +10561,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_QUESTUPDATE_FAILEDTIMER(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_QUESTUPDATE_COMPLETE(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_QUESTUPDATE_ADD_KILL(c) => c.tokio_write_unencrypted_server(w).await,
-            Self::SMSG_QUESTUPDATE_ADD_ITEM(c) => c.tokio_write_unencrypted_server(w).await,
+            Self::SMSG_QUESTUPDATE_ADD_ITEM => SMSG_QUESTUPDATE_ADD_ITEM{}.tokio_write_unencrypted_server(w).await,
             Self::SMSG_QUEST_CONFIRM_ACCEPT(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_LIST_INVENTORY(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_SELL_ITEM(c) => c.tokio_write_unencrypted_server(w).await,
@@ -11086,7 +11086,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_QUESTUPDATE_FAILEDTIMER(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_QUESTUPDATE_COMPLETE(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_QUESTUPDATE_ADD_KILL(c) => c.astd_write_encrypted_server(w, e).await,
-            Self::SMSG_QUESTUPDATE_ADD_ITEM(c) => c.astd_write_encrypted_server(w, e).await,
+            Self::SMSG_QUESTUPDATE_ADD_ITEM => SMSG_QUESTUPDATE_ADD_ITEM{}.astd_write_encrypted_server(w, e).await,
             Self::SMSG_QUEST_CONFIRM_ACCEPT(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_LIST_INVENTORY(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_SELL_ITEM(c) => c.astd_write_encrypted_server(w, e).await,
@@ -11611,7 +11611,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_QUESTUPDATE_FAILEDTIMER(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_QUESTUPDATE_COMPLETE(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_QUESTUPDATE_ADD_KILL(c) => c.astd_write_unencrypted_server(w).await,
-            Self::SMSG_QUESTUPDATE_ADD_ITEM(c) => c.astd_write_unencrypted_server(w).await,
+            Self::SMSG_QUESTUPDATE_ADD_ITEM => SMSG_QUESTUPDATE_ADD_ITEM{}.astd_write_unencrypted_server(w).await,
             Self::SMSG_QUEST_CONFIRM_ACCEPT(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_LIST_INVENTORY(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_SELL_ITEM(c) => c.astd_write_unencrypted_server(w).await,
@@ -12127,7 +12127,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_QUESTUPDATE_FAILEDTIMER(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_QUESTUPDATE_COMPLETE(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_QUESTUPDATE_ADD_KILL(c) => crate::Message::to_test_case_string(c.as_ref()),
-            Self::SMSG_QUESTUPDATE_ADD_ITEM(c) => crate::Message::to_test_case_string(c),
+            Self::SMSG_QUESTUPDATE_ADD_ITEM => crate::Message::to_test_case_string(&SMSG_QUESTUPDATE_ADD_ITEM{}),
             Self::SMSG_QUEST_CONFIRM_ACCEPT(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_LIST_INVENTORY(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_SELL_ITEM(c) => crate::Message::to_test_case_string(c.as_ref()),
@@ -12637,7 +12637,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_QUESTUPDATE_FAILEDTIMER(_) => "SMSG_QUESTUPDATE_FAILEDTIMER",
             Self::SMSG_QUESTUPDATE_COMPLETE(_) => "SMSG_QUESTUPDATE_COMPLETE",
             Self::SMSG_QUESTUPDATE_ADD_KILL(_) => "SMSG_QUESTUPDATE_ADD_KILL",
-            Self::SMSG_QUESTUPDATE_ADD_ITEM(_) => "SMSG_QUESTUPDATE_ADD_ITEM",
+            Self::SMSG_QUESTUPDATE_ADD_ITEM => "SMSG_QUESTUPDATE_ADD_ITEM",
             Self::SMSG_QUEST_CONFIRM_ACCEPT(_) => "SMSG_QUEST_CONFIRM_ACCEPT",
             Self::SMSG_LIST_INVENTORY(_) => "SMSG_LIST_INVENTORY",
             Self::SMSG_SELL_ITEM(_) => "SMSG_SELL_ITEM",
@@ -13164,7 +13164,7 @@ impl std::fmt::Display for ServerOpcodeMessage {
             ServerOpcodeMessage::SMSG_QUESTUPDATE_FAILEDTIMER(_) => "SMSG_QUESTUPDATE_FAILEDTIMER",
             ServerOpcodeMessage::SMSG_QUESTUPDATE_COMPLETE(_) => "SMSG_QUESTUPDATE_COMPLETE",
             ServerOpcodeMessage::SMSG_QUESTUPDATE_ADD_KILL(_) => "SMSG_QUESTUPDATE_ADD_KILL",
-            ServerOpcodeMessage::SMSG_QUESTUPDATE_ADD_ITEM(_) => "SMSG_QUESTUPDATE_ADD_ITEM",
+            ServerOpcodeMessage::SMSG_QUESTUPDATE_ADD_ITEM => "SMSG_QUESTUPDATE_ADD_ITEM",
             ServerOpcodeMessage::SMSG_QUEST_CONFIRM_ACCEPT(_) => "SMSG_QUEST_CONFIRM_ACCEPT",
             ServerOpcodeMessage::SMSG_LIST_INVENTORY(_) => "SMSG_LIST_INVENTORY",
             ServerOpcodeMessage::SMSG_SELL_ITEM(_) => "SMSG_SELL_ITEM",
@@ -14543,8 +14543,8 @@ impl From<SMSG_QUESTUPDATE_ADD_KILL> for ServerOpcodeMessage {
 }
 
 impl From<SMSG_QUESTUPDATE_ADD_ITEM> for ServerOpcodeMessage {
-    fn from(c: SMSG_QUESTUPDATE_ADD_ITEM) -> Self {
-        Self::SMSG_QUESTUPDATE_ADD_ITEM(c)
+    fn from(_: SMSG_QUESTUPDATE_ADD_ITEM) -> Self {
+        Self::SMSG_QUESTUPDATE_ADD_ITEM
     }
 }
 

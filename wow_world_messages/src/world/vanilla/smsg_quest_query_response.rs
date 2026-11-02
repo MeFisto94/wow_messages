@@ -562,7 +562,7 @@ mod test {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/quest/smsg_quest_query_response.wowm` line 153.
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_quest_query_response.wowm` line 154.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn smsg_quest_query_response0() {
@@ -582,7 +582,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/quest/smsg_quest_query_response.wowm` line 153.
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_quest_query_response.wowm` line 154.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_smsg_quest_query_response0() {
@@ -602,7 +602,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/quest/smsg_quest_query_response.wowm` line 153.
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_quest_query_response.wowm` line 154.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_smsg_quest_query_response0() {

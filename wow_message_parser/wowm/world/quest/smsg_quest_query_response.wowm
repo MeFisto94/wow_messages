@@ -144,7 +144,8 @@ smsg SMSG_QUEST_QUERY_RESPONSE = 0x005D {
     CString end_text;
     CString completed_text;
     QuestObjective[4] objectives;
-    QuestItemRequirement[6] item_requirements;
+    /// Item and count, without the display id the other quest messages send.
+    QuestItemReward[6] item_requirements;
     CString[4] objective_texts;
 } {
     versions = "3.3.5";
