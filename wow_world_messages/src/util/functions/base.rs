@@ -1,17 +1,16 @@
 use crate::errors::{ParseErrorKind, MAX_ALLOCATION_SIZE_WRATH};
 use std::io::Read;
 
+/// Reads up to the terminator, however far that is. Quest and gossip texts run well past 256 bytes,
+/// and stopping short leaves the rest to be read as the fields after it. The message is what bounds
+/// the string.
 pub fn read_c_string_to_vec<R: Read>(r: &mut R) -> Result<Vec<u8>, std::io::Error> {
-    const CSTRING_LARGEST_ALLOWED: usize = 256;
-
-    let mut v = Vec::with_capacity(CSTRING_LARGEST_ALLOWED);
+    let mut v = Vec::new();
 
     let mut byte = read_u8_le(r)?;
-    let mut count = 0;
-    while byte != 0 && count != CSTRING_LARGEST_ALLOWED {
+    while byte != 0 {
         v.push(byte);
         byte = read_u8_le(r)?;
-        count += 1;
     }
 
     Ok(v)
@@ -131,4 +130,18 @@ pub const fn u32_to_u16s(a: u32) -> (u16, u16) {
     let high = ((a & (u16::MAX as u32) << 16) >> 16) as u16;
 
     (high, low)
+}
+
+#[cfg(test)]
+mod test {
+    use super::read_c_string_to_vec;
+
+    #[test]
+    fn a_long_string_is_read_to_its_terminator() {
+        let mut bytes = vec![b'S'; 300];
+        bytes.extend([0, 1]);
+        let mut r = bytes.as_slice();
+        assert_eq!(read_c_string_to_vec(&mut r).unwrap().len(), 300);
+        assert_eq!(r, [1], "and what follows is left for the next field");
+    }
 }

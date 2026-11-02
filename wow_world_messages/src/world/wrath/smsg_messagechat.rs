@@ -65,7 +65,7 @@ pub struct SMSG_MESSAGECHAT {
 impl crate::private::Sealed for SMSG_MESSAGECHAT {}
 impl SMSG_MESSAGECHAT {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(31..=24038).contains(&body_size) {
+        if !(31..=73569).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

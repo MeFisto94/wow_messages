@@ -18,7 +18,7 @@ pub struct SMSG_CHANNEL_NOTIFY {
 impl crate::private::Sealed for SMSG_CHANNEL_NOTIFY {}
 impl SMSG_CHANNEL_NOTIFY {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(2..=257).contains(&body_size) {
+        if !(2..=65536).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
