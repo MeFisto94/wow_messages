@@ -11,7 +11,6 @@ use crate::wrath::{
 /// cmsg CMSG_USE_ITEM = 0x00AB {
 ///     u8 bag_index;
 ///     u8 bag_slot;
-///     u8 spell_index;
 ///     u8 cast_count;
 ///     Spell spell;
 ///     Guid item;
@@ -34,7 +33,6 @@ use crate::wrath::{
 pub struct CMSG_USE_ITEM {
     pub bag_index: u8,
     pub bag_slot: u8,
-    pub spell_index: u8,
     /// mangosone: next cast if exists (single or not)
     pub cast_count: u8,
     pub spell: u32,
@@ -47,7 +45,7 @@ pub struct CMSG_USE_ITEM {
 impl crate::private::Sealed for CMSG_USE_ITEM {}
 impl CMSG_USE_ITEM {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(25..=4273).contains(&body_size) {
+        if !(24..=4272).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -56,9 +54,6 @@ impl CMSG_USE_ITEM {
 
         // bag_slot: u8
         let bag_slot = crate::util::read_u8_le(&mut r)?;
-
-        // spell_index: u8
-        let spell_index = crate::util::read_u8_le(&mut r)?;
 
         // cast_count: u8
         let cast_count = crate::util::read_u8_le(&mut r)?;
@@ -121,7 +116,6 @@ impl CMSG_USE_ITEM {
         Ok(Self {
             bag_index,
             bag_slot,
-            spell_index,
             cast_count,
             spell,
             item,
@@ -152,7 +146,6 @@ impl crate::Message for CMSG_USE_ITEM {
         // Members
         writeln!(s, "    bag_index = {};", self.bag_index).unwrap();
         writeln!(s, "    bag_slot = {};", self.bag_slot).unwrap();
-        writeln!(s, "    spell_index = {};", self.spell_index).unwrap();
         writeln!(s, "    cast_count = {};", self.cast_count).unwrap();
         writeln!(s, "    spell = {};", self.spell).unwrap();
         writeln!(s, "    item = {};", self.item.guid()).unwrap();
@@ -370,7 +363,6 @@ impl crate::Message for CMSG_USE_ITEM {
 
         crate::util::write_bytes(&mut s, &mut bytes, 1, "bag_index", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 1, "bag_slot", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "spell_index", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 1, "cast_count", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 4, "spell", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 8, "item", "    ");
@@ -568,9 +560,6 @@ impl crate::Message for CMSG_USE_ITEM {
         // bag_slot: u8
         w.write_all(&self.bag_slot.to_le_bytes())?;
 
-        // spell_index: u8
-        w.write_all(&self.spell_index.to_le_bytes())?;
-
         // cast_count: u8
         w.write_all(&self.cast_count.to_le_bytes())?;
 
@@ -643,7 +632,6 @@ impl CMSG_USE_ITEM {
     pub(crate) fn size(&self) -> usize {
         1 // bag_index: u8
         + 1 // bag_slot: u8
-        + 1 // spell_index: u8
         + 1 // cast_count: u8
         + 4 // spell: Spell
         + 8 // item: Guid
