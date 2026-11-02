@@ -1415,6 +1415,11 @@ impl UpdatePlayerBuilder {
         self
     }
 
+    pub fn set_player_quest_log_1_3_2(mut self, a: u16, b: u16) -> Self {
+        self.set_shorts(161, a, b);
+        self
+    }
+
     pub fn set_player_quest_log_1_4(mut self, v: i32) -> Self {
         self.set_int(162, v);
         self
@@ -1432,6 +1437,11 @@ impl UpdatePlayerBuilder {
 
     pub fn set_player_quest_log_2_3(mut self, a: u16, b: u16) -> Self {
         self.set_shorts(165, a, b);
+        self
+    }
+
+    pub fn set_player_quest_log_2_3_2(mut self, a: u16, b: u16) -> Self {
+        self.set_shorts(166, a, b);
         self
     }
 
@@ -1455,6 +1465,11 @@ impl UpdatePlayerBuilder {
         self
     }
 
+    pub fn set_player_quest_log_3_3_2(mut self, a: u16, b: u16) -> Self {
+        self.set_shorts(171, a, b);
+        self
+    }
+
     pub fn set_player_quest_log_3_5(mut self, v: i32) -> Self {
         self.set_int(172, v);
         self
@@ -1472,6 +1487,11 @@ impl UpdatePlayerBuilder {
 
     pub fn set_player_quest_log_4_3(mut self, a: u16, b: u16) -> Self {
         self.set_shorts(175, a, b);
+        self
+    }
+
+    pub fn set_player_quest_log_4_3_2(mut self, a: u16, b: u16) -> Self {
+        self.set_shorts(176, a, b);
         self
     }
 
@@ -1495,6 +1515,11 @@ impl UpdatePlayerBuilder {
         self
     }
 
+    pub fn set_player_quest_log_5_3_2(mut self, a: u16, b: u16) -> Self {
+        self.set_shorts(181, a, b);
+        self
+    }
+
     pub fn set_player_quest_log_5_5(mut self, v: i32) -> Self {
         self.set_int(182, v);
         self
@@ -1512,6 +1537,11 @@ impl UpdatePlayerBuilder {
 
     pub fn set_player_quest_log_6_3(mut self, a: u16, b: u16) -> Self {
         self.set_shorts(185, a, b);
+        self
+    }
+
+    pub fn set_player_quest_log_6_3_2(mut self, a: u16, b: u16) -> Self {
+        self.set_shorts(186, a, b);
         self
     }
 
@@ -1535,6 +1565,11 @@ impl UpdatePlayerBuilder {
         self
     }
 
+    pub fn set_player_quest_log_7_3_2(mut self, a: u16, b: u16) -> Self {
+        self.set_shorts(191, a, b);
+        self
+    }
+
     pub fn set_player_quest_log_7_5(mut self, v: i32) -> Self {
         self.set_int(192, v);
         self
@@ -1552,6 +1587,11 @@ impl UpdatePlayerBuilder {
 
     pub fn set_player_quest_log_8_3(mut self, a: u16, b: u16) -> Self {
         self.set_shorts(195, a, b);
+        self
+    }
+
+    pub fn set_player_quest_log_8_3_2(mut self, a: u16, b: u16) -> Self {
+        self.set_shorts(196, a, b);
         self
     }
 
@@ -1575,6 +1615,11 @@ impl UpdatePlayerBuilder {
         self
     }
 
+    pub fn set_player_quest_log_9_3_2(mut self, a: u16, b: u16) -> Self {
+        self.set_shorts(201, a, b);
+        self
+    }
+
     pub fn set_player_quest_log_9_5(mut self, v: i32) -> Self {
         self.set_int(202, v);
         self
@@ -1592,6 +1637,11 @@ impl UpdatePlayerBuilder {
 
     pub fn set_player_quest_log_10_3(mut self, a: u16, b: u16) -> Self {
         self.set_shorts(205, a, b);
+        self
+    }
+
+    pub fn set_player_quest_log_10_3_2(mut self, a: u16, b: u16) -> Self {
+        self.set_shorts(206, a, b);
         self
     }
 
@@ -1615,6 +1665,11 @@ impl UpdatePlayerBuilder {
         self
     }
 
+    pub fn set_player_quest_log_11_3_2(mut self, a: u16, b: u16) -> Self {
+        self.set_shorts(211, a, b);
+        self
+    }
+
     pub fn set_player_quest_log_11_5(mut self, v: i32) -> Self {
         self.set_int(212, v);
         self
@@ -1632,6 +1687,11 @@ impl UpdatePlayerBuilder {
 
     pub fn set_player_quest_log_12_3(mut self, a: u16, b: u16) -> Self {
         self.set_shorts(215, a, b);
+        self
+    }
+
+    pub fn set_player_quest_log_12_3_2(mut self, a: u16, b: u16) -> Self {
+        self.set_shorts(216, a, b);
         self
     }
 
@@ -1655,6 +1715,11 @@ impl UpdatePlayerBuilder {
         self
     }
 
+    pub fn set_player_quest_log_13_3_2(mut self, a: u16, b: u16) -> Self {
+        self.set_shorts(221, a, b);
+        self
+    }
+
     pub fn set_player_quest_log_13_5(mut self, v: i32) -> Self {
         self.set_int(222, v);
         self
@@ -1672,6 +1737,11 @@ impl UpdatePlayerBuilder {
 
     pub fn set_player_quest_log_14_3(mut self, a: u16, b: u16) -> Self {
         self.set_shorts(225, a, b);
+        self
+    }
+
+    pub fn set_player_quest_log_14_3_2(mut self, a: u16, b: u16) -> Self {
+        self.set_shorts(226, a, b);
         self
     }
 
@@ -1695,6 +1765,11 @@ impl UpdatePlayerBuilder {
         self
     }
 
+    pub fn set_player_quest_log_15_3_2(mut self, a: u16, b: u16) -> Self {
+        self.set_shorts(231, a, b);
+        self
+    }
+
     pub fn set_player_quest_log_15_5(mut self, v: i32) -> Self {
         self.set_int(232, v);
         self
@@ -1712,6 +1787,11 @@ impl UpdatePlayerBuilder {
 
     pub fn set_player_quest_log_16_3(mut self, a: u16, b: u16) -> Self {
         self.set_shorts(235, a, b);
+        self
+    }
+
+    pub fn set_player_quest_log_16_3_2(mut self, a: u16, b: u16) -> Self {
+        self.set_shorts(236, a, b);
         self
     }
 
@@ -1735,6 +1815,11 @@ impl UpdatePlayerBuilder {
         self
     }
 
+    pub fn set_player_quest_log_17_3_2(mut self, a: u16, b: u16) -> Self {
+        self.set_shorts(241, a, b);
+        self
+    }
+
     pub fn set_player_quest_log_17_5(mut self, v: i32) -> Self {
         self.set_int(242, v);
         self
@@ -1752,6 +1837,11 @@ impl UpdatePlayerBuilder {
 
     pub fn set_player_quest_log_18_3(mut self, a: u16, b: u16) -> Self {
         self.set_shorts(245, a, b);
+        self
+    }
+
+    pub fn set_player_quest_log_18_3_2(mut self, a: u16, b: u16) -> Self {
+        self.set_shorts(246, a, b);
         self
     }
 
@@ -1775,6 +1865,11 @@ impl UpdatePlayerBuilder {
         self
     }
 
+    pub fn set_player_quest_log_19_3_2(mut self, a: u16, b: u16) -> Self {
+        self.set_shorts(251, a, b);
+        self
+    }
+
     pub fn set_player_quest_log_19_5(mut self, v: i32) -> Self {
         self.set_int(252, v);
         self
@@ -1792,6 +1887,11 @@ impl UpdatePlayerBuilder {
 
     pub fn set_player_quest_log_20_3(mut self, a: u16, b: u16) -> Self {
         self.set_shorts(255, a, b);
+        self
+    }
+
+    pub fn set_player_quest_log_20_3_2(mut self, a: u16, b: u16) -> Self {
+        self.set_shorts(256, a, b);
         self
     }
 
@@ -1815,6 +1915,11 @@ impl UpdatePlayerBuilder {
         self
     }
 
+    pub fn set_player_quest_log_21_3_2(mut self, a: u16, b: u16) -> Self {
+        self.set_shorts(261, a, b);
+        self
+    }
+
     pub fn set_player_quest_log_21_5(mut self, v: i32) -> Self {
         self.set_int(262, v);
         self
@@ -1832,6 +1937,11 @@ impl UpdatePlayerBuilder {
 
     pub fn set_player_quest_log_22_3(mut self, a: u16, b: u16) -> Self {
         self.set_shorts(265, a, b);
+        self
+    }
+
+    pub fn set_player_quest_log_22_3_2(mut self, a: u16, b: u16) -> Self {
+        self.set_shorts(266, a, b);
         self
     }
 
@@ -1855,6 +1965,11 @@ impl UpdatePlayerBuilder {
         self
     }
 
+    pub fn set_player_quest_log_23_3_2(mut self, a: u16, b: u16) -> Self {
+        self.set_shorts(271, a, b);
+        self
+    }
+
     pub fn set_player_quest_log_23_5(mut self, v: i32) -> Self {
         self.set_int(272, v);
         self
@@ -1875,6 +1990,11 @@ impl UpdatePlayerBuilder {
         self
     }
 
+    pub fn set_player_quest_log_24_3_2(mut self, a: u16, b: u16) -> Self {
+        self.set_shorts(276, a, b);
+        self
+    }
+
     pub fn set_player_quest_log_24_5(mut self, v: i32) -> Self {
         self.set_int(277, v);
         self
@@ -1892,6 +2012,11 @@ impl UpdatePlayerBuilder {
 
     pub fn set_player_quest_log_25_3(mut self, a: u16, b: u16) -> Self {
         self.set_shorts(280, a, b);
+        self
+    }
+
+    pub fn set_player_quest_log_25_3_2(mut self, a: u16, b: u16) -> Self {
+        self.set_shorts(281, a, b);
         self
     }
 
@@ -4650,6 +4775,14 @@ impl UpdatePlayer {
         self.get_shorts(160)
     }
 
+    pub fn set_player_quest_log_1_3_2(&mut self, a: u16, b: u16) {
+        self.set_shorts(161, a, b);
+    }
+
+    pub fn player_quest_log_1_3_2(&self) -> Option<(u16, u16)> {
+        self.get_shorts(161)
+    }
+
     pub fn set_player_quest_log_1_4(&mut self, v: i32) {
         self.set_int(162, v);
     }
@@ -4680,6 +4813,14 @@ impl UpdatePlayer {
 
     pub fn player_quest_log_2_3(&self) -> Option<(u16, u16)> {
         self.get_shorts(165)
+    }
+
+    pub fn set_player_quest_log_2_3_2(&mut self, a: u16, b: u16) {
+        self.set_shorts(166, a, b);
+    }
+
+    pub fn player_quest_log_2_3_2(&self) -> Option<(u16, u16)> {
+        self.get_shorts(166)
     }
 
     pub fn set_player_quest_log_2_5(&mut self, v: i32) {
@@ -4714,6 +4855,14 @@ impl UpdatePlayer {
         self.get_shorts(170)
     }
 
+    pub fn set_player_quest_log_3_3_2(&mut self, a: u16, b: u16) {
+        self.set_shorts(171, a, b);
+    }
+
+    pub fn player_quest_log_3_3_2(&self) -> Option<(u16, u16)> {
+        self.get_shorts(171)
+    }
+
     pub fn set_player_quest_log_3_5(&mut self, v: i32) {
         self.set_int(172, v);
     }
@@ -4744,6 +4893,14 @@ impl UpdatePlayer {
 
     pub fn player_quest_log_4_3(&self) -> Option<(u16, u16)> {
         self.get_shorts(175)
+    }
+
+    pub fn set_player_quest_log_4_3_2(&mut self, a: u16, b: u16) {
+        self.set_shorts(176, a, b);
+    }
+
+    pub fn player_quest_log_4_3_2(&self) -> Option<(u16, u16)> {
+        self.get_shorts(176)
     }
 
     pub fn set_player_quest_log_4_5(&mut self, v: i32) {
@@ -4778,6 +4935,14 @@ impl UpdatePlayer {
         self.get_shorts(180)
     }
 
+    pub fn set_player_quest_log_5_3_2(&mut self, a: u16, b: u16) {
+        self.set_shorts(181, a, b);
+    }
+
+    pub fn player_quest_log_5_3_2(&self) -> Option<(u16, u16)> {
+        self.get_shorts(181)
+    }
+
     pub fn set_player_quest_log_5_5(&mut self, v: i32) {
         self.set_int(182, v);
     }
@@ -4808,6 +4973,14 @@ impl UpdatePlayer {
 
     pub fn player_quest_log_6_3(&self) -> Option<(u16, u16)> {
         self.get_shorts(185)
+    }
+
+    pub fn set_player_quest_log_6_3_2(&mut self, a: u16, b: u16) {
+        self.set_shorts(186, a, b);
+    }
+
+    pub fn player_quest_log_6_3_2(&self) -> Option<(u16, u16)> {
+        self.get_shorts(186)
     }
 
     pub fn set_player_quest_log_6_5(&mut self, v: i32) {
@@ -4842,6 +5015,14 @@ impl UpdatePlayer {
         self.get_shorts(190)
     }
 
+    pub fn set_player_quest_log_7_3_2(&mut self, a: u16, b: u16) {
+        self.set_shorts(191, a, b);
+    }
+
+    pub fn player_quest_log_7_3_2(&self) -> Option<(u16, u16)> {
+        self.get_shorts(191)
+    }
+
     pub fn set_player_quest_log_7_5(&mut self, v: i32) {
         self.set_int(192, v);
     }
@@ -4872,6 +5053,14 @@ impl UpdatePlayer {
 
     pub fn player_quest_log_8_3(&self) -> Option<(u16, u16)> {
         self.get_shorts(195)
+    }
+
+    pub fn set_player_quest_log_8_3_2(&mut self, a: u16, b: u16) {
+        self.set_shorts(196, a, b);
+    }
+
+    pub fn player_quest_log_8_3_2(&self) -> Option<(u16, u16)> {
+        self.get_shorts(196)
     }
 
     pub fn set_player_quest_log_8_5(&mut self, v: i32) {
@@ -4906,6 +5095,14 @@ impl UpdatePlayer {
         self.get_shorts(200)
     }
 
+    pub fn set_player_quest_log_9_3_2(&mut self, a: u16, b: u16) {
+        self.set_shorts(201, a, b);
+    }
+
+    pub fn player_quest_log_9_3_2(&self) -> Option<(u16, u16)> {
+        self.get_shorts(201)
+    }
+
     pub fn set_player_quest_log_9_5(&mut self, v: i32) {
         self.set_int(202, v);
     }
@@ -4936,6 +5133,14 @@ impl UpdatePlayer {
 
     pub fn player_quest_log_10_3(&self) -> Option<(u16, u16)> {
         self.get_shorts(205)
+    }
+
+    pub fn set_player_quest_log_10_3_2(&mut self, a: u16, b: u16) {
+        self.set_shorts(206, a, b);
+    }
+
+    pub fn player_quest_log_10_3_2(&self) -> Option<(u16, u16)> {
+        self.get_shorts(206)
     }
 
     pub fn set_player_quest_log_10_5(&mut self, v: i32) {
@@ -4970,6 +5175,14 @@ impl UpdatePlayer {
         self.get_shorts(210)
     }
 
+    pub fn set_player_quest_log_11_3_2(&mut self, a: u16, b: u16) {
+        self.set_shorts(211, a, b);
+    }
+
+    pub fn player_quest_log_11_3_2(&self) -> Option<(u16, u16)> {
+        self.get_shorts(211)
+    }
+
     pub fn set_player_quest_log_11_5(&mut self, v: i32) {
         self.set_int(212, v);
     }
@@ -5000,6 +5213,14 @@ impl UpdatePlayer {
 
     pub fn player_quest_log_12_3(&self) -> Option<(u16, u16)> {
         self.get_shorts(215)
+    }
+
+    pub fn set_player_quest_log_12_3_2(&mut self, a: u16, b: u16) {
+        self.set_shorts(216, a, b);
+    }
+
+    pub fn player_quest_log_12_3_2(&self) -> Option<(u16, u16)> {
+        self.get_shorts(216)
     }
 
     pub fn set_player_quest_log_12_5(&mut self, v: i32) {
@@ -5034,6 +5255,14 @@ impl UpdatePlayer {
         self.get_shorts(220)
     }
 
+    pub fn set_player_quest_log_13_3_2(&mut self, a: u16, b: u16) {
+        self.set_shorts(221, a, b);
+    }
+
+    pub fn player_quest_log_13_3_2(&self) -> Option<(u16, u16)> {
+        self.get_shorts(221)
+    }
+
     pub fn set_player_quest_log_13_5(&mut self, v: i32) {
         self.set_int(222, v);
     }
@@ -5064,6 +5293,14 @@ impl UpdatePlayer {
 
     pub fn player_quest_log_14_3(&self) -> Option<(u16, u16)> {
         self.get_shorts(225)
+    }
+
+    pub fn set_player_quest_log_14_3_2(&mut self, a: u16, b: u16) {
+        self.set_shorts(226, a, b);
+    }
+
+    pub fn player_quest_log_14_3_2(&self) -> Option<(u16, u16)> {
+        self.get_shorts(226)
     }
 
     pub fn set_player_quest_log_14_5(&mut self, v: i32) {
@@ -5098,6 +5335,14 @@ impl UpdatePlayer {
         self.get_shorts(230)
     }
 
+    pub fn set_player_quest_log_15_3_2(&mut self, a: u16, b: u16) {
+        self.set_shorts(231, a, b);
+    }
+
+    pub fn player_quest_log_15_3_2(&self) -> Option<(u16, u16)> {
+        self.get_shorts(231)
+    }
+
     pub fn set_player_quest_log_15_5(&mut self, v: i32) {
         self.set_int(232, v);
     }
@@ -5128,6 +5373,14 @@ impl UpdatePlayer {
 
     pub fn player_quest_log_16_3(&self) -> Option<(u16, u16)> {
         self.get_shorts(235)
+    }
+
+    pub fn set_player_quest_log_16_3_2(&mut self, a: u16, b: u16) {
+        self.set_shorts(236, a, b);
+    }
+
+    pub fn player_quest_log_16_3_2(&self) -> Option<(u16, u16)> {
+        self.get_shorts(236)
     }
 
     pub fn set_player_quest_log_16_5(&mut self, v: i32) {
@@ -5162,6 +5415,14 @@ impl UpdatePlayer {
         self.get_shorts(240)
     }
 
+    pub fn set_player_quest_log_17_3_2(&mut self, a: u16, b: u16) {
+        self.set_shorts(241, a, b);
+    }
+
+    pub fn player_quest_log_17_3_2(&self) -> Option<(u16, u16)> {
+        self.get_shorts(241)
+    }
+
     pub fn set_player_quest_log_17_5(&mut self, v: i32) {
         self.set_int(242, v);
     }
@@ -5192,6 +5453,14 @@ impl UpdatePlayer {
 
     pub fn player_quest_log_18_3(&self) -> Option<(u16, u16)> {
         self.get_shorts(245)
+    }
+
+    pub fn set_player_quest_log_18_3_2(&mut self, a: u16, b: u16) {
+        self.set_shorts(246, a, b);
+    }
+
+    pub fn player_quest_log_18_3_2(&self) -> Option<(u16, u16)> {
+        self.get_shorts(246)
     }
 
     pub fn set_player_quest_log_18_5(&mut self, v: i32) {
@@ -5226,6 +5495,14 @@ impl UpdatePlayer {
         self.get_shorts(250)
     }
 
+    pub fn set_player_quest_log_19_3_2(&mut self, a: u16, b: u16) {
+        self.set_shorts(251, a, b);
+    }
+
+    pub fn player_quest_log_19_3_2(&self) -> Option<(u16, u16)> {
+        self.get_shorts(251)
+    }
+
     pub fn set_player_quest_log_19_5(&mut self, v: i32) {
         self.set_int(252, v);
     }
@@ -5256,6 +5533,14 @@ impl UpdatePlayer {
 
     pub fn player_quest_log_20_3(&self) -> Option<(u16, u16)> {
         self.get_shorts(255)
+    }
+
+    pub fn set_player_quest_log_20_3_2(&mut self, a: u16, b: u16) {
+        self.set_shorts(256, a, b);
+    }
+
+    pub fn player_quest_log_20_3_2(&self) -> Option<(u16, u16)> {
+        self.get_shorts(256)
     }
 
     pub fn set_player_quest_log_20_5(&mut self, v: i32) {
@@ -5290,6 +5575,14 @@ impl UpdatePlayer {
         self.get_shorts(260)
     }
 
+    pub fn set_player_quest_log_21_3_2(&mut self, a: u16, b: u16) {
+        self.set_shorts(261, a, b);
+    }
+
+    pub fn player_quest_log_21_3_2(&self) -> Option<(u16, u16)> {
+        self.get_shorts(261)
+    }
+
     pub fn set_player_quest_log_21_5(&mut self, v: i32) {
         self.set_int(262, v);
     }
@@ -5320,6 +5613,14 @@ impl UpdatePlayer {
 
     pub fn player_quest_log_22_3(&self) -> Option<(u16, u16)> {
         self.get_shorts(265)
+    }
+
+    pub fn set_player_quest_log_22_3_2(&mut self, a: u16, b: u16) {
+        self.set_shorts(266, a, b);
+    }
+
+    pub fn player_quest_log_22_3_2(&self) -> Option<(u16, u16)> {
+        self.get_shorts(266)
     }
 
     pub fn set_player_quest_log_22_5(&mut self, v: i32) {
@@ -5354,6 +5655,14 @@ impl UpdatePlayer {
         self.get_shorts(270)
     }
 
+    pub fn set_player_quest_log_23_3_2(&mut self, a: u16, b: u16) {
+        self.set_shorts(271, a, b);
+    }
+
+    pub fn player_quest_log_23_3_2(&self) -> Option<(u16, u16)> {
+        self.get_shorts(271)
+    }
+
     pub fn set_player_quest_log_23_5(&mut self, v: i32) {
         self.set_int(272, v);
     }
@@ -5386,6 +5695,14 @@ impl UpdatePlayer {
         self.get_shorts(275)
     }
 
+    pub fn set_player_quest_log_24_3_2(&mut self, a: u16, b: u16) {
+        self.set_shorts(276, a, b);
+    }
+
+    pub fn player_quest_log_24_3_2(&self) -> Option<(u16, u16)> {
+        self.get_shorts(276)
+    }
+
     pub fn set_player_quest_log_24_5(&mut self, v: i32) {
         self.set_int(277, v);
     }
@@ -5416,6 +5733,14 @@ impl UpdatePlayer {
 
     pub fn player_quest_log_25_3(&self) -> Option<(u16, u16)> {
         self.get_shorts(280)
+    }
+
+    pub fn set_player_quest_log_25_3_2(&mut self, a: u16, b: u16) {
+        self.set_shorts(281, a, b);
+    }
+
+    pub fn player_quest_log_25_3_2(&self) -> Option<(u16, u16)> {
+        self.get_shorts(281)
     }
 
     pub fn set_player_quest_log_25_5(&mut self, v: i32) {

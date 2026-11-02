@@ -2,7 +2,7 @@ use std::io::{Read, Write};
 
 use crate::shared::gold_vanilla_tbc_wrath::Gold;
 use crate::wrath::{
-    Faction, QuestItemRequirement, QuestItemReward, QuestObjective, Vector2d,
+    Faction, QuestItemReward, QuestObjective, Vector2d,
 };
 
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/quest/smsg_quest_query_response.wowm:93`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/quest/smsg_quest_query_response.wowm#L93):
@@ -48,7 +48,7 @@ use crate::wrath::{
 ///     CString end_text;
 ///     CString completed_text;
 ///     QuestObjective[4] objectives;
-///     QuestItemRequirement[6] item_requirements;
+///     QuestItemReward[6] item_requirements;
 ///     CString[4] objective_texts;
 /// }
 /// ```
@@ -107,14 +107,15 @@ pub struct SMSG_QUEST_QUERY_RESPONSE {
     pub end_text: String,
     pub completed_text: String,
     pub objectives: [QuestObjective; 4],
-    pub item_requirements: [QuestItemRequirement; 6],
+    /// Item and count, without the display id the other quest messages send.
+    pub item_requirements: [QuestItemReward; 6],
     pub objective_texts: [String; 4],
 }
 
 impl crate::private::Sealed for SMSG_QUEST_QUERY_RESPONSE {}
 impl SMSG_QUEST_QUERY_RESPONSE {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(405..=590211).contains(&body_size) {
+        if !(381..=590187).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -289,11 +290,11 @@ impl SMSG_QUEST_QUERY_RESPONSE {
             objectives
         };
 
-        // item_requirements: QuestItemRequirement[6]
+        // item_requirements: QuestItemReward[6]
         let item_requirements = {
-            let mut item_requirements = [QuestItemRequirement::default(); 6];
+            let mut item_requirements = [QuestItemReward::default(); 6];
             for i in item_requirements.iter_mut() {
-                *i = QuestItemRequirement::read(&mut r)?;
+                *i = QuestItemReward::read(&mut r)?;
             }
             item_requirements
         };
@@ -466,7 +467,6 @@ impl crate::Message for SMSG_QUEST_QUERY_RESPONSE {
             // Members
             writeln!(s, "            item = {};", v.item).unwrap();
             writeln!(s, "            item_count = {};", v.item_count).unwrap();
-            writeln!(s, "            item_display_id = {};", v.item_display_id).unwrap();
 
             writeln!(s, "        }},").unwrap();
         }
@@ -565,15 +565,14 @@ impl crate::Message for SMSG_QUEST_QUERY_RESPONSE {
             writeln!(s, "    /* objectives: QuestObjective[4] {i} end */").unwrap();
         }
         writeln!(s, "    /* objectives: QuestObjective[4] end */").unwrap();
-        writeln!(s, "    /* item_requirements: QuestItemRequirement[6] start */").unwrap();
+        writeln!(s, "    /* item_requirements: QuestItemReward[6] start */").unwrap();
         for (i, v) in self.item_requirements.iter().enumerate() {
-            writeln!(s, "    /* item_requirements: QuestItemRequirement[6] {i} start */").unwrap();
+            writeln!(s, "    /* item_requirements: QuestItemReward[6] {i} start */").unwrap();
             crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "        ");
             crate::util::write_bytes(&mut s, &mut bytes, 4, "item_count", "        ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "item_display_id", "        ");
-            writeln!(s, "    /* item_requirements: QuestItemRequirement[6] {i} end */").unwrap();
+            writeln!(s, "    /* item_requirements: QuestItemReward[6] {i} end */").unwrap();
         }
-        writeln!(s, "    /* item_requirements: QuestItemRequirement[6] end */").unwrap();
+        writeln!(s, "    /* item_requirements: QuestItemReward[6] end */").unwrap();
         writeln!(s, "    /* objective_texts: CString[4] start */").unwrap();
         for (i, v) in self.objective_texts.iter().enumerate() {
             crate::util::write_bytes(&mut s, &mut bytes, v.len() + 1, &format!("objective_texts {i}"), "    ");
@@ -745,7 +744,7 @@ impl crate::Message for SMSG_QUEST_QUERY_RESPONSE {
             i.write_into_vec(&mut w)?;
         }
 
-        // item_requirements: QuestItemRequirement[6]
+        // item_requirements: QuestItemReward[6]
         for i in self.item_requirements.iter() {
             i.write_into_vec(&mut w)?;
         }
@@ -810,7 +809,7 @@ impl SMSG_QUEST_QUERY_RESPONSE {
         + self.end_text.len() + 1 // end_text: CString
         + self.completed_text.len() + 1 // completed_text: CString
         + 4 * 16 // objectives: QuestObjective[4]
-        + 6 * 12 // item_requirements: QuestItemRequirement[6]
+        + 6 * 8 // item_requirements: QuestItemReward[6]
         + self.objective_texts.iter().fold(0, |acc, x| acc + x.len() + 1) // objective_texts: CString[4]
     }
 }

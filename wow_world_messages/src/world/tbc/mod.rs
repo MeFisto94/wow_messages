@@ -1157,7 +1157,7 @@ pub use smsg_questgiver_status::*;
 pub(crate) mod smsg_questgiver_status_multiple;
 pub use smsg_questgiver_status_multiple::*;
 pub use crate::shared::smsg_questlog_full_vanilla_tbc_wrath::*;
-pub use crate::shared::smsg_questupdate_add_item_vanilla_tbc_wrath::*;
+pub use crate::shared::smsg_questupdate_add_item_vanilla_tbc::*;
 pub use crate::shared::smsg_questupdate_add_kill_vanilla_tbc_wrath::*;
 pub use crate::shared::smsg_questupdate_complete_vanilla_tbc_wrath::*;
 pub use crate::shared::smsg_questupdate_failed_vanilla_tbc_wrath::*;

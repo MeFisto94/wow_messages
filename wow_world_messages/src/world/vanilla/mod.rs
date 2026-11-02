@@ -940,7 +940,7 @@ pub use smsg_questgiver_request_items::*;
 pub(crate) mod smsg_questgiver_status;
 pub use smsg_questgiver_status::*;
 pub use crate::shared::smsg_questlog_full_vanilla_tbc_wrath::*;
-pub use crate::shared::smsg_questupdate_add_item_vanilla_tbc_wrath::*;
+pub use crate::shared::smsg_questupdate_add_item_vanilla_tbc::*;
 pub use crate::shared::smsg_questupdate_add_kill_vanilla_tbc_wrath::*;
 pub use crate::shared::smsg_questupdate_complete_vanilla_tbc_wrath::*;
 pub use crate::shared::smsg_questupdate_failed_vanilla_tbc_wrath::*;

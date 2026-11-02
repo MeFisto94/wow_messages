@@ -1,6 +1,6 @@
 use std::io::{Read, Write};
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/quest/smsg_questupdate_add_item.wowm:3`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/quest/smsg_questupdate_add_item.wowm#L3):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/quest/smsg_questupdate_add_item.wowm:1`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/quest/smsg_questupdate_add_item.wowm#L1):
 /// ```text
 /// smsg SMSG_QUESTUPDATE_ADD_ITEM = 0x019A {
 ///     u32 required_item_id;
@@ -69,7 +69,7 @@ impl crate::Message for SMSG_QUESTUPDATE_ADD_ITEM {
 
 
         writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1 2 3".to_string())).unwrap();
+        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1 2".to_string())).unwrap();
         writeln!(s, "}}\n").unwrap();
 
         Some(s)
@@ -100,7 +100,4 @@ impl crate::vanilla::ServerMessage for SMSG_QUESTUPDATE_ADD_ITEM {}
 
 #[cfg(feature = "tbc")]
 impl crate::tbc::ServerMessage for SMSG_QUESTUPDATE_ADD_ITEM {}
-
-#[cfg(feature = "wrath")]
-impl crate::wrath::ServerMessage for SMSG_QUESTUPDATE_ADD_ITEM {}
 
