@@ -21,10 +21,7 @@ impl MSG_RAID_READY_CHECK_Client {
         }
 
         // optional answer
-        let current_size = {
-            0
-        };
-        let answer = if current_size < body_size as usize {
+        let answer = if !r.is_empty() {
             // state: u8
             let state = crate::util::read_u8_le(&mut r)?;
 

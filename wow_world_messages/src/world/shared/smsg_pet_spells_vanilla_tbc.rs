@@ -42,10 +42,7 @@ impl SMSG_PET_SPELLS {
         let pet = crate::util::read_guid(&mut r)?;
 
         // optional action_bars
-        let current_size = {
-            8 // pet: Guid
-        };
-        let action_bars = if current_size < body_size as usize {
+        let action_bars = if !r.is_empty() {
             // duration: u32
             let duration = crate::util::read_u32_le(&mut r)?;
 

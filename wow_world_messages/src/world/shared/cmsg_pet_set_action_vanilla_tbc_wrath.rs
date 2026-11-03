@@ -39,12 +39,7 @@ impl CMSG_PET_SET_ACTION {
         let data1 = crate::util::read_u32_le(&mut r)?;
 
         // optional extra
-        let current_size = {
-            8 // guid: Guid
-            + 4 // position1: u32
-            + 4 // data1: u32
-        };
-        let extra = if current_size < body_size as usize {
+        let extra = if !r.is_empty() {
             // position2: u32
             let position2 = crate::util::read_u32_le(&mut r)?;
 

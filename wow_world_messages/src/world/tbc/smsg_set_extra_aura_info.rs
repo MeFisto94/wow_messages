@@ -31,10 +31,7 @@ impl SMSG_SET_EXTRA_AURA_INFO {
         let unit = crate::util::read_packed_guid(&mut r)?;
 
         // optional aura
-        let current_size = {
-            crate::util::packed_guid_size(&unit) // unit: PackedGuid
-        };
-        let aura = if current_size < body_size as usize {
+        let aura = if !r.is_empty() {
             // slot: u8
             let slot = crate::util::read_u8_le(&mut r)?;
 

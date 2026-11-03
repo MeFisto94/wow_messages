@@ -24,10 +24,7 @@ impl MSG_RAID_READY_CHECK_Server {
         }
 
         // optional state_check
-        let current_size = {
-            0
-        };
-        let state_check = if current_size < body_size as usize {
+        let state_check = if !r.is_empty() {
             // guid: Guid
             let guid = crate::util::read_guid(&mut r)?;
 

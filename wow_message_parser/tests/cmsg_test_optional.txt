@@ -34,11 +34,7 @@ impl CMSG_TEST_OPTIONAL {
         let b_u8 = crate::util::read_u8_le(&mut r)?;
 
         // optional server
-        let current_size = {
-            c_string.len() + 1 // c_string: CString
-            + 1 // b_u8: u8
-        };
-        let server = if current_size < body_size as usize {
+        let server = if !r.is_empty() {
             // optional_u8: u8
             let optional_u8 = crate::util::read_u8_le(&mut r)?;
 

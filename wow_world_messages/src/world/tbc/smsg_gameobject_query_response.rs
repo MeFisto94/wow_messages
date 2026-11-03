@@ -37,10 +37,7 @@ impl SMSG_GAMEOBJECT_QUERY_RESPONSE {
         let entry_id = crate::util::read_u32_le(&mut r)?;
 
         // optional found
-        let current_size = {
-            4 // entry_id: u32
-        };
-        let found = if current_size < body_size as usize {
+        let found = if !r.is_empty() {
             // info_type: u32
             let info_type = crate::util::read_u32_le(&mut r)?;
 

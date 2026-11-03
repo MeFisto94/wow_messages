@@ -82,17 +82,7 @@ impl SMSG_GROUP_LIST {
         let leader = crate::util::read_guid(&mut r)?;
 
         // optional group_not_empty
-        let current_size = {
-            1 // group_type: GroupType
-            + 1 // battleground_group: Bool
-            + 1 // group_id: u8
-            + 1 // flags: u8
-            + 8 // group: Guid
-            + 4 // amount_of_members: u32
-            + members.iter().fold(0, |acc, x| acc + x.size()) // members: GroupListMember[amount_of_members]
-            + 8 // leader: Guid
-        };
-        let group_not_empty = if current_size < body_size as usize {
+        let group_not_empty = if !r.is_empty() {
             // loot_setting: GroupLootSetting
             let loot_setting = crate::util::read_u8_le(&mut r)?.try_into()?;
 
