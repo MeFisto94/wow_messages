@@ -13,7 +13,19 @@ smsg SMSG_ATTACKSTOP = 0x0144 {
     /// cmangos/vmangos/mangoszero/arcemu/azerothcore/mangostwo: set to 0 with comment: unk, can be 1 also
     u32 unknown1;
 } {
-    versions = "1.8 1.9 1.10 1.11 1.12 2 3";
+    versions = "1.8 1.9 1.10 1.11 1.12 2";
+}
+
+/// A creature that stops with nobody to stop attacking is sent as its guid alone.
+smsg SMSG_ATTACKSTOP = 0x0144 {
+    PackedGuid player;
+    optional victim {
+        PackedGuid enemy;
+        /// azerothcore: set to 0 with comment: unk, can be 1 also
+        u32 unknown1;
+    }
+} {
+    versions = "3.3.5";
 }
 
 test SMSG_ATTACKSTOP {
@@ -28,4 +40,28 @@ test SMSG_ATTACKSTOP {
     0x00, 0x00, 0x00, 0x00, /* unknown1 */
 ] {
     versions = "1.12";
+}
+
+test SMSG_ATTACKSTOP {
+    player = 0xF130001740001C6F;
+} [
+    0x00, 0x09, /* size */
+    0x44, 0x01, /* opcode */
+    0xDB, 0x6F, 0x1C, 0x40, 0x17, 0x30, 0xF1, /* player */
+] {
+    versions = "3.3.5";
+}
+
+test SMSG_ATTACKSTOP {
+    player = 5;
+    enemy = 0;
+    unknown1 = 0;
+} [
+    0x00, 0x09, /* size */
+    0x44, 0x01, /* opcode */
+    0x01, 0x05, /* player */
+    0x00, /* enemy */
+    0x00, 0x00, 0x00, 0x00, /* unknown1 */
+] {
+    versions = "3.3.5";
 }

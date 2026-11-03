@@ -38,11 +38,7 @@ impl SMSG_GROUP_INVITE {
         };
 
         // optional unknown
-        let current_size = {
-            1 // status: PlayerInviteStatus
-            + name.len() + 1 // name: CString
-        };
-        let unknown = if current_size < body_size as usize {
+        let unknown = if !r.is_empty() {
             // unknown1: u32
             let unknown1 = crate::util::read_u32_le(&mut r)?;
 

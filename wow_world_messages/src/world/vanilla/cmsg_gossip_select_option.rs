@@ -33,11 +33,7 @@ impl CMSG_GOSSIP_SELECT_OPTION {
         let gossip_list_id = crate::util::read_u32_le(&mut r)?;
 
         // optional unknown
-        let current_size = {
-            8 // guid: Guid
-            + 4 // gossip_list_id: u32
-        };
-        let unknown = if current_size < body_size as usize {
+        let unknown = if !r.is_empty() {
             // code: CString
             let code = {
                 let code = crate::util::read_c_string_to_vec(&mut r)?;

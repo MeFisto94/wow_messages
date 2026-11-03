@@ -29,10 +29,7 @@ impl SMSG_TRANSFER_PENDING {
         let map = crate::util::read_u32_le(&mut r)?.try_into()?;
 
         // optional has_transport
-        let current_size = {
-            4 // map: Map
-        };
-        let has_transport = if current_size < body_size as usize {
+        let has_transport = if !r.is_empty() {
             // transport: u32
             let transport = crate::util::read_u32_le(&mut r)?;
 

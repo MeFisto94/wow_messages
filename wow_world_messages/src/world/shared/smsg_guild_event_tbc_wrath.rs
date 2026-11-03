@@ -45,12 +45,7 @@ impl SMSG_GUILD_EVENT {
         };
 
         // optional has_guid
-        let current_size = {
-            1 // event: GuildEvent
-            + 1 // amount_of_events: u8
-            + event_descriptions.iter().fold(0, |acc, x| acc + x.len() + 1) // event_descriptions: CString[amount_of_events]
-        };
-        let has_guid = if current_size < body_size as usize {
+        let has_guid = if !r.is_empty() {
             // guid: Guid
             let guid = crate::util::read_guid(&mut r)?;
 

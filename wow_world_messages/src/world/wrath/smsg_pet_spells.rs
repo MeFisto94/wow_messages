@@ -42,10 +42,7 @@ impl SMSG_PET_SPELLS {
         let pet = crate::util::read_guid(&mut r)?;
 
         // optional action_bars
-        let current_size = {
-            8 // pet: Guid
-        };
-        let action_bars = if current_size < body_size as usize {
+        let action_bars = if !r.is_empty() {
             // family: CreatureFamily
             let family = (crate::util::read_u16_le(&mut r)? as u8).try_into()?;
 

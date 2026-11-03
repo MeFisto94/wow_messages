@@ -10,9 +10,7 @@ use crate::rust_printer::base_structs::base_struct_read_name;
 use crate::rust_printer::get_optional_type_name;
 use crate::rust_printer::rust_view::rust_definer::RustDefiner;
 use crate::rust_printer::rust_view::rust_type::RustType;
-use crate::rust_printer::structs::print_common_impls::print_size::{
-    print_rust_members_sizes, print_size_of_ty_rust_view,
-};
+use crate::rust_printer::structs::print_common_impls::print_size::print_size_of_ty_rust_view;
 use crate::rust_printer::writer::Writer;
 use crate::rust_printer::{get_new_flag_type_name, DefinerType};
 use crate::{MAX_ALLOCATION_SIZE, MAX_ALLOCATION_SIZE_WRATH, UTILITY_PATH};
@@ -867,20 +865,11 @@ pub(crate) fn print_read(
     print_read_final_enums(s, &rust_definers);
 
     if let Some(optional) = e.optional() {
+        // Whatever is left of the body, rather than a sum of what came before: the variable of an enum
+        // that carries fields is the plain enum, which has no size.
         s.wln(format!("// optional {}", optional.name()));
-        s.body_closing_with_semicolon("let current_size =", |s| {
-            if e.rust_object().members().is_empty() {
-                s.wln("0");
-            }
-
-            print_rust_members_sizes(s, e.rust_object().members(), None, "");
-        });
-
         s.body_else_with_closing(
-            format!(
-                "let {name} = if current_size < body_size as usize",
-                name = optional.name()
-            ),
+            format!("let {name} = if !r.is_empty()", name = optional.name()),
             ";",
             |s| {
                 for field in optional.members() {
