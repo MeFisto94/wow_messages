@@ -44,10 +44,7 @@ impl SMSG_CREATURE_QUERY_RESPONSE {
         let creature_entry = crate::util::read_u32_le(&mut r)?;
 
         // optional found
-        let current_size = {
-            4 // creature_entry: u32
-        };
-        let found = if current_size < body_size as usize {
+        let found = if !r.is_empty() {
             // name1: CString
             let name1 = {
                 let name1 = crate::util::read_c_string_to_vec(&mut r)?;

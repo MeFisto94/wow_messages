@@ -22,10 +22,7 @@ impl CMSG_TOGGLE_PVP {
         }
 
         // optional set
-        let current_size = {
-            0
-        };
-        let set = if current_size < body_size as usize {
+        let set = if !r.is_empty() {
             // enable_pvp: Bool
             let enable_pvp = crate::util::read_bool_u8(&mut r)?;
 

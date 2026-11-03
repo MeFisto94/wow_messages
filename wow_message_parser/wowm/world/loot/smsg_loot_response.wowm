@@ -128,15 +128,32 @@ smsg SMSG_LOOT_RESPONSE = 0x0160 {
     versions = "1 2";
 }
 
+/// A refusal ends after the error: azerothcore and trinitycore send neither gold nor items with it.
 smsg SMSG_LOOT_RESPONSE = 0x0160 {
     Guid guid;
     LootMethod loot_method;
     if (loot_method == ERROR) {
         LootMethodError loot_error;
     }
-    Gold gold;
-    u8 amount_of_items;
-    LootItem[amount_of_items] items;
+    optional contents {
+        Gold gold;
+        u8 amount_of_items;
+        LootItem[amount_of_items] items;
+    }
 } {
+    versions = "3.3.5";
+}
+
+test SMSG_LOOT_RESPONSE {
+    guid = 1;
+    loot_method = ERROR;
+    loot_error = TOO_FAR;
+} [
+    0x00, 0x0C, /* size */
+    0x60, 0x01, /* opcode */
+    0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+    0x00, /* loot_method: ERROR */
+    0x04, /* loot_error: TOO_FAR */
+] {
     versions = "3.3.5";
 }

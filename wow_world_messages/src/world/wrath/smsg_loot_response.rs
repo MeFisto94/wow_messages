@@ -6,7 +6,8 @@ use crate::wrath::{
     LootItem, LootMethod, LootMethodError,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/loot/smsg_loot_response.wowm:131`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/loot/smsg_loot_response.wowm#L131):
+/// A refusal ends after the error: azerothcore and trinitycore send neither gold nor items with it.
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/loot/smsg_loot_response.wowm:132`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/loot/smsg_loot_response.wowm#L132):
 /// ```text
 /// smsg SMSG_LOOT_RESPONSE = 0x0160 {
 ///     Guid guid;
@@ -14,23 +15,24 @@ use crate::wrath::{
 ///     if (loot_method == ERROR) {
 ///         LootMethodError loot_error;
 ///     }
-///     Gold gold;
-///     u8 amount_of_items;
-///     LootItem[amount_of_items] items;
+///     optional contents {
+///         Gold gold;
+///         u8 amount_of_items;
+///         LootItem[amount_of_items] items;
+///     }
 /// }
 /// ```
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct SMSG_LOOT_RESPONSE {
     pub guid: Guid,
     pub loot_method: SMSG_LOOT_RESPONSE_LootMethod,
-    pub gold: Gold,
-    pub items: Vec<LootItem>,
+    pub contents: Option<SMSG_LOOT_RESPONSE_contents>,
 }
 
 impl crate::private::Sealed for SMSG_LOOT_RESPONSE {}
 impl SMSG_LOOT_RESPONSE {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(14..=5647).contains(&body_size) {
+        if !(9..=5647).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -59,26 +61,35 @@ impl SMSG_LOOT_RESPONSE {
             LootMethod::Insignia => SMSG_LOOT_RESPONSE_LootMethod::Insignia,
         };
 
-        // gold: Gold
-        let gold = Gold::new(crate::util::read_u32_le(&mut r)?);
+        // optional contents
+        let contents = if !r.is_empty() {
+            // gold: Gold
+            let gold = Gold::new(crate::util::read_u32_le(&mut r)?);
 
-        // amount_of_items: u8
-        let amount_of_items = crate::util::read_u8_le(&mut r)?;
+            // amount_of_items: u8
+            let amount_of_items = crate::util::read_u8_le(&mut r)?;
 
-        // items: LootItem[amount_of_items]
-        let items = {
-            let mut items = Vec::with_capacity(amount_of_items as usize);
-            for _ in 0..amount_of_items {
-                items.push(LootItem::read(&mut r)?);
-            }
-            items
+            // items: LootItem[amount_of_items]
+            let items = {
+                let mut items = Vec::with_capacity(amount_of_items as usize);
+                for _ in 0..amount_of_items {
+                    items.push(LootItem::read(&mut r)?);
+                }
+                items
+            };
+
+            Some(SMSG_LOOT_RESPONSE_contents {
+                gold,
+                items,
+            })
+        } else {
+            None
         };
 
         Ok(Self {
             guid,
             loot_method: loot_method_if,
-            gold,
-            items,
+            contents,
         })
     }
 
@@ -114,15 +125,19 @@ impl crate::Message for SMSG_LOOT_RESPONSE {
             _ => {}
         }
 
-        // gold: Gold
-        w.write_all((self.gold.as_int()).to_le_bytes().as_slice())?;
+        // optional contents
+        if let Some(v) = &self.contents {
+            // gold: Gold
+            w.write_all((v.gold.as_int()).to_le_bytes().as_slice())?;
 
-        // amount_of_items: u8
-        w.write_all(&(self.items.len() as u8).to_le_bytes())?;
+            // amount_of_items: u8
+            w.write_all(&(v.items.len() as u8).to_le_bytes())?;
 
-        // items: LootItem[amount_of_items]
-        for i in self.items.iter() {
-            i.write_into_vec(&mut w)?;
+            // items: LootItem[amount_of_items]
+            for i in v.items.iter() {
+                i.write_into_vec(&mut w)?;
+            }
+
         }
 
         Ok(())
@@ -141,9 +156,13 @@ impl SMSG_LOOT_RESPONSE {
     pub(crate) fn size(&self) -> usize {
         8 // guid: Guid
         + self.loot_method.size() // loot_method: SMSG_LOOT_RESPONSE_LootMethod
-        + 4 // gold: Gold
-        + 1 // amount_of_items: u8
-        + self.items.len() * 22 // items: LootItem[amount_of_items]
+        + if let Some(contents) = &self.contents {
+            4 // gold: Gold
+            + 1 // amount_of_items: u8
+            + contents.items.len() * 22 // items: LootItem[amount_of_items]
+        } else {
+            0
+        }
     }
 }
 
@@ -236,18 +255,20 @@ mod test {
         SMSG_LOOT_RESPONSE {
             guid: Guid::new(0x1),
             loot_method: SMSG_LOOT_RESPONSE_LootMethod::Corpse,
-            gold: Gold::try_from(0x0).unwrap(),
-            items: vec![
-                LootItem {
-                    index: 0x0,
-                    item: 0x75,
-                    count: 0x1,
-                    display_id: 0x0,
-                    random_suffix: 0x0,
-                    random_property: 0x0,
-                    ty: LootSlotType::TypeAllowLoot,
-                },
-            ],
+            contents: Some(SMSG_LOOT_RESPONSE_contents {
+                gold: Gold::try_from(0x0).unwrap(),
+                items: vec![
+                    LootItem {
+                        index: 0x0,
+                        item: 0x75,
+                        count: 0x1,
+                        display_id: 0x0,
+                        random_suffix: 0x0,
+                        random_property: 0x0,
+                        ty: LootSlotType::TypeAllowLoot,
+                    },
+                ],
+            })
         }
 
     }
@@ -312,5 +333,85 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
+    const RAW1: [u8; 14] = [ 0x00, 0x0C, 0x60, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x04, ];
+
+    pub(crate) fn expected1() -> SMSG_LOOT_RESPONSE {
+        SMSG_LOOT_RESPONSE {
+            guid: Guid::new(0x1),
+            loot_method: SMSG_LOOT_RESPONSE_LootMethod::ErrorX {
+                loot_error: LootMethodError::TooFar,
+            },
+            contents: None,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/loot/smsg_loot_response.wowm` line 147.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_loot_response1() {
+        let expected = expected1();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW1)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_LOOT_RESPONSE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_LOOT_RESPONSE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW1.len());
+
+        let mut dest = Vec::with_capacity(RAW1.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW1);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/loot/smsg_loot_response.wowm` line 147.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_loot_response1() {
+        let expected = expected1();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW1)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_LOOT_RESPONSE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_LOOT_RESPONSE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW1.len());
+
+        let mut dest = Vec::with_capacity(RAW1.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW1);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/loot/smsg_loot_response.wowm` line 147.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_loot_response1() {
+        let expected = expected1();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW1)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_LOOT_RESPONSE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_LOOT_RESPONSE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW1.len());
+
+        let mut dest = Vec::with_capacity(RAW1.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW1);
+    }
+
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+pub struct SMSG_LOOT_RESPONSE_contents {
+    pub gold: Gold,
+    pub items: Vec<LootItem>,
 }
 

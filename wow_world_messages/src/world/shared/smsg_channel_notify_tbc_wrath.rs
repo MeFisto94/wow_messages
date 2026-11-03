@@ -37,11 +37,7 @@ impl SMSG_CHANNEL_NOTIFY {
         };
 
         // optional unknown1
-        let current_size = {
-            1 // notify_type: ChatNotify
-            + channel_name.len() + 1 // channel_name: CString
-        };
-        let unknown1 = if current_size < body_size as usize {
+        let unknown1 = if !r.is_empty() {
             // unknown2: u32
             let unknown2 = crate::util::read_u32_le(&mut r)?;
 

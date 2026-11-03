@@ -848,7 +848,7 @@ pub use crate::shared::smsg_arena_team_stats_tbc_wrath::*;
 pub(crate) mod smsg_attackerstateupdate;
 pub use smsg_attackerstateupdate::*;
 pub use crate::shared::smsg_attackstart_vanilla_tbc_wrath::*;
-pub use crate::shared::smsg_attackstop_vanilla_tbc_wrath::*;
+pub use crate::shared::smsg_attackstop_vanilla_tbc::*;
 pub use crate::shared::smsg_attackswing_badfacing_vanilla_tbc_wrath::*;
 pub use crate::shared::smsg_attackswing_cant_attack_vanilla_tbc_wrath::*;
 pub use crate::shared::smsg_attackswing_deadtarget_vanilla_tbc_wrath::*;

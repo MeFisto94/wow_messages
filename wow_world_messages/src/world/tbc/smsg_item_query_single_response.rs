@@ -97,10 +97,7 @@ impl SMSG_ITEM_QUERY_SINGLE_RESPONSE {
         let item = crate::util::read_u32_le(&mut r)?;
 
         // optional found
-        let current_size = {
-            4 // item: Item
-        };
-        let found = if current_size < body_size as usize {
+        let found = if !r.is_empty() {
             // class_and_sub_class: ItemClassAndSubClass
             let class_and_sub_class = crate::util::read_u64_le(&mut r)?.try_into()?;
 
