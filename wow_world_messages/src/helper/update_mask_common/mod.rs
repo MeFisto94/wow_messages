@@ -165,8 +165,10 @@ macro_rules! update_item {
                 );
             }
 
+            /// A field by its index, raw. The named getters read only the first element of a field
+            /// that is an array, such as the resistances or the combat ratings, and this reaches the rest.
             #[allow(unused)]
-            pub(crate) fn get_int(&self, bit: u16) -> Option<i32> {
+            pub fn get_int(&self, bit: u16) -> Option<i32> {
                 $crate::helper::update_mask_common::inners::get_int(&self.values, bit)
             }
 
