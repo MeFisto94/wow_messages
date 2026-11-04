@@ -521248,8 +521248,8 @@
             },
             "file_info": {
               "file_name": "wow_message_parser/wowm/world/spell/smsg_initial_spells.wowm",
-              "start_position": 65,
-              "end_position": 403
+              "start_position": 66,
+              "end_position": 404
             }
           }
         ],
@@ -521299,7 +521299,7 @@
         "sizes": {
           "constant_sized": false,
           "minimum_size": 5,
-          "maximum_size": 1441797
+          "maximum_size": 458756
         },
         "members": [
           {
@@ -521450,10 +521450,12 @@
                 "integer_type": "U16"
               },
               "constant_value": null,
-              "used_as_size_in": "cooldowns",
+              "used_as_size_in": null,
               "size_of_fields_before_size": null,
               "used_in_if": false,
-              "tags": {}
+              "tags": {
+                "comment": "azerothcore counts the cooldowns it leaves out of the packet as well, so the list is read to the end of the packet rather than by this."
+              }
             }
           },
           {
@@ -521607,8 +521609,7 @@
                   }
                 },
                 "size": {
-                  "array_size_tag": "Variable",
-                  "size": "cooldown_count"
+                  "array_size_tag": "Endless"
                 },
                 "compressed": false
               },
@@ -521636,11 +521637,141 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_INITIAL_SPELLS",
+            "members": [
+              {
+                "variable_name": "unknown1",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "spell_count",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "initial_spells",
+                "value": {
+                  "test_value_tag": "ArrayOfSubObject",
+                  "content": {
+                    "type_name": "InitialSpell",
+                    "members": [
+                      [
+                        {
+                          "variable_name": "spell_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "133",
+                              "original_string": "133"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "unknown1",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ]
+                    ],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "spell_count"
+                    }
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "cooldown_count",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "cooldowns",
+                "value": {
+                  "test_value_tag": "Array",
+                  "content": {
+                    "values": [],
+                    "size": {
+                      "array_size_tag": "Endless"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              13,
+              42,
+              1,
+              0,
+              1,
+              0,
+              133,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 3,
+                      "minor": 3,
+                      "patch": 5,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/spell/smsg_initial_spells.wowm",
+              "start_position": 406,
+              "end_position": 428
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_initial_spells.wowm",
           "start_position": 54,
-          "end_position": 63
+          "end_position": 64
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,

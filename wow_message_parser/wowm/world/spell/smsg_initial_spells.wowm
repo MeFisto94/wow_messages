@@ -56,8 +56,9 @@ smsg SMSG_INITIAL_SPELLS = 0x012A {
     u8 unknown1;
     u16 spell_count;
     InitialSpell[spell_count] initial_spells;
+    /// azerothcore counts the cooldowns it leaves out of the packet as well, so the list is read to the end of the packet rather than by this.
     u16 cooldown_count;
-    CooldownSpell[cooldown_count] cooldowns;
+    CooldownSpell[-] cooldowns;
 } {
     versions = "3.3.5";
 }
@@ -400,4 +401,28 @@ test SMSG_INITIAL_SPELLS {
     0x00, 0x00, /* cooldown_count */
 ] {
     versions = "1.12";
+}
+
+test SMSG_INITIAL_SPELLS {
+    unknown1 = 0;
+    spell_count = 1;
+    initial_spells = [
+        {
+            spell_id = 133;
+            unknown1 = 0;
+        },
+    ];
+    cooldown_count = 1;
+    cooldowns = [
+    ];
+} [
+    0x00, 0x0D, /* size */
+    0x2A, 0x01, /* opcode */
+    0x00, /* unknown1 */
+    0x01, 0x00, /* spell_count */
+    0x85, 0x00, 0x00, 0x00, /* spell_id */
+    0x00, 0x00, /* unknown1 */
+    0x01, 0x00, /* cooldown_count, one more than follows */
+] {
+    versions = "3.3.5";
 }

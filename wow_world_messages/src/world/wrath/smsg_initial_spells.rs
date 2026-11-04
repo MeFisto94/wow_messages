@@ -3,7 +3,6 @@ use std::io::{Read, Write};
 use crate::wrath::{
     CooldownSpell, InitialSpell,
 };
-use std::time::Duration;
 
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/spell/smsg_initial_spells.wowm:54`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/spell/smsg_initial_spells.wowm#L54):
 /// ```text
@@ -12,7 +11,7 @@ use std::time::Duration;
 ///     u16 spell_count;
 ///     InitialSpell[spell_count] initial_spells;
 ///     u16 cooldown_count;
-///     CooldownSpell[cooldown_count] cooldowns;
+///     CooldownSpell[-] cooldowns;
 /// }
 /// ```
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
@@ -20,13 +19,15 @@ pub struct SMSG_INITIAL_SPELLS {
     /// cmangos/mangoszero: sets to 0
     pub unknown1: u8,
     pub initial_spells: Vec<InitialSpell>,
+    /// azerothcore counts the cooldowns it leaves out of the packet as well, so the list is read to the end of the packet rather than by this.
+    pub cooldown_count: u16,
     pub cooldowns: Vec<CooldownSpell>,
 }
 
 impl crate::private::Sealed for SMSG_INITIAL_SPELLS {}
 impl SMSG_INITIAL_SPELLS {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(5..=1441797).contains(&body_size) {
+        if !(5..=458756).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -48,11 +49,18 @@ impl SMSG_INITIAL_SPELLS {
         // cooldown_count: u16
         let cooldown_count = crate::util::read_u16_le(&mut r)?;
 
-        // cooldowns: CooldownSpell[cooldown_count]
+        // cooldowns: CooldownSpell[-]
         let cooldowns = {
-            let mut cooldowns = Vec::with_capacity(cooldown_count as usize);
-            for _ in 0..cooldown_count {
+            let mut current_size = {
+                1 // unknown1: u8
+                + 2 // spell_count: u16
+                + initial_spells.len() * 6 // initial_spells: InitialSpell[spell_count]
+                + 2 // cooldown_count: u16
+            };
+            let mut cooldowns = Vec::with_capacity(body_size as usize - current_size);
+            while current_size < (body_size as usize) {
                 cooldowns.push(CooldownSpell::read(&mut r)?);
+                current_size += 16;
             }
             cooldowns
         };
@@ -60,6 +68,7 @@ impl SMSG_INITIAL_SPELLS {
         Ok(Self {
             unknown1,
             initial_spells,
+            cooldown_count,
             cooldowns,
         })
     }
@@ -72,87 +81,6 @@ impl crate::Message for SMSG_INITIAL_SPELLS {
     #[cfg(feature = "print-testcase")]
     fn message_name(&self) -> &'static str {
         "SMSG_INITIAL_SPELLS"
-    }
-
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_INITIAL_SPELLS {{").unwrap();
-        // Members
-        writeln!(s, "    unknown1 = {};", self.unknown1).unwrap();
-        writeln!(s, "    spell_count = {};", self.initial_spells.len()).unwrap();
-        writeln!(s, "    initial_spells = [").unwrap();
-        for v in self.initial_spells.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            spell_id = {};", v.spell_id).unwrap();
-            writeln!(s, "            unknown1 = {};", v.unknown1).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-        writeln!(s, "    cooldown_count = {};", self.cooldowns.len()).unwrap();
-        writeln!(s, "    cooldowns = [").unwrap();
-        for v in self.cooldowns.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            spell_id = {};", v.spell_id).unwrap();
-            writeln!(s, "            item_id = {};", v.item_id).unwrap();
-            writeln!(s, "            spell_category = {};", v.spell_category).unwrap();
-            writeln!(s, "            cooldown = {};", v.cooldown.as_millis()).unwrap();
-            writeln!(s, "            category_cooldown = {};", v.category_cooldown.as_millis()).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 298_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "unknown1", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 2, "spell_count", "    ");
-        if !self.initial_spells.is_empty() {
-            writeln!(s, "    /* initial_spells: InitialSpell[spell_count] start */").unwrap();
-            for (i, v) in self.initial_spells.iter().enumerate() {
-                writeln!(s, "    /* initial_spells: InitialSpell[spell_count] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "spell_id", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 2, "unknown1", "        ");
-                writeln!(s, "    /* initial_spells: InitialSpell[spell_count] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* initial_spells: InitialSpell[spell_count] end */").unwrap();
-        }
-        crate::util::write_bytes(&mut s, &mut bytes, 2, "cooldown_count", "    ");
-        if !self.cooldowns.is_empty() {
-            writeln!(s, "    /* cooldowns: CooldownSpell[cooldown_count] start */").unwrap();
-            for (i, v) in self.cooldowns.iter().enumerate() {
-                writeln!(s, "    /* cooldowns: CooldownSpell[cooldown_count] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "spell_id", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 2, "item_id", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 2, "spell_category", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "cooldown", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "category_cooldown", "        ");
-                writeln!(s, "    /* cooldowns: CooldownSpell[cooldown_count] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* cooldowns: CooldownSpell[cooldown_count] end */").unwrap();
-        }
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("3.3.5".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
     }
 
     fn size_without_header(&self) -> u32 {
@@ -172,9 +100,9 @@ impl crate::Message for SMSG_INITIAL_SPELLS {
         }
 
         // cooldown_count: u16
-        w.write_all(&(self.cooldowns.len() as u16).to_le_bytes())?;
+        w.write_all(&self.cooldown_count.to_le_bytes())?;
 
-        // cooldowns: CooldownSpell[cooldown_count]
+        // cooldowns: CooldownSpell[-]
         for i in self.cooldowns.iter() {
             i.write_into_vec(&mut w)?;
         }
@@ -197,7 +125,97 @@ impl SMSG_INITIAL_SPELLS {
         + 2 // spell_count: u16
         + self.initial_spells.len() * 6 // initial_spells: InitialSpell[spell_count]
         + 2 // cooldown_count: u16
-        + self.cooldowns.len() * 16 // cooldowns: CooldownSpell[cooldown_count]
+        + self.cooldowns.len() * 16 // cooldowns: CooldownSpell[-]
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::wrath::opcodes::ServerOpcodeMessage;
+    use core::time::Duration;
+    use crate::wrath::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 15] = [ 0x00, 0x0D, 0x2A, 0x01, 0x00, 0x01, 0x00, 0x85, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x01, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_INITIAL_SPELLS {
+        SMSG_INITIAL_SPELLS {
+            unknown1: 0x0,
+            initial_spells: vec![
+                InitialSpell {
+                    spell_id: 0x85,
+                    unknown1: 0x0,
+                },
+            ],
+            cooldown_count: 0x1,
+            cooldowns: vec![ ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_initial_spells.wowm` line 406.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_initial_spells0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_INITIAL_SPELLS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_INITIAL_SPELLS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_initial_spells.wowm` line 406.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_initial_spells0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_INITIAL_SPELLS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_INITIAL_SPELLS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_initial_spells.wowm` line 406.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_initial_spells0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_INITIAL_SPELLS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_INITIAL_SPELLS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 
