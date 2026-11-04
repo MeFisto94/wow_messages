@@ -139,7 +139,7 @@ smsg SMSG_INITIAL_SPELLS = 0x012A {
     u16 spell_count;
     InitialSpell[spell_count] initial_spells;
     u16 cooldown_count;
-    CooldownSpell[cooldown_count] cooldowns;
+    CooldownSpell[-] cooldowns;
 }
 ```
 ### Header
@@ -160,6 +160,21 @@ SMSG have a header of 4 bytes.
 | - | 1 / - | u8 | unknown1 | cmangos/mangoszero: sets to 0 |
 | - | 2 / Little | u16 | spell_count |  |
 | - | ? / - | [InitialSpell](initialspell.md)[spell_count] | initial_spells |  |
-| - | 2 / Little | u16 | cooldown_count |  |
-| - | ? / - | [CooldownSpell](cooldownspell.md)[cooldown_count] | cooldowns |  |
+| - | 2 / Little | u16 | cooldown_count | azerothcore counts the cooldowns it leaves out of the packet as well, so the list is read to the end of the packet rather than by this. |
+| - | ? / - | [CooldownSpell](cooldownspell.md)[-] | cooldowns |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 13, // size
+42, 1, // opcode (298)
+0, // unknown1: u8
+1, 0, // spell_count: u16
+133, 0, 0, 0, // [0].InitialSpell.spell_id: u32
+0, 0, // [0].InitialSpell.unknown1: u16
+// initial_spells: InitialSpell[spell_count]
+1, 0, // cooldown_count: u16
+// cooldowns: CooldownSpell[-]
+```
