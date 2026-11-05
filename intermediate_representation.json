@@ -546865,12 +546865,6 @@
                   "minor": null,
                   "patch": null,
                   "build": null
-                },
-                {
-                  "major": 3,
-                  "minor": null,
-                  "patch": null,
-                  "build": null
                 }
               ]
             }
@@ -546879,13 +546873,123 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/client_set/cmsg_repop_request.wowm",
-          "start_position": 3,
-          "end_position": 5
+          "start_position": 1,
+          "end_position": 3
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
         "manual_size_subtraction": null,
         "prepared_objects": [],
+        "optional": null
+      },
+      {
+        "name": "CMSG_REPOP_REQUEST",
+        "object_type": {
+          "container_type_tag": "CMsg",
+          "opcode": 346
+        },
+        "sizes": {
+          "constant_sized": true,
+          "minimum_size": 1,
+          "maximum_size": 1
+        },
+        "members": [
+          {
+            "struct_member_tag": "Definition",
+            "struct_member_content": {
+              "name": "unknown",
+              "data_type": {
+                "data_type_tag": "Integer",
+                "integer_type": "U8"
+              },
+              "constant_value": null,
+              "used_as_size_in": null,
+              "size_of_fields_before_size": null,
+              "used_in_if": false,
+              "tags": {}
+            }
+          }
+        ],
+        "tags": {
+          "comment": "AzerothCore skips a byte before it releases the spirit, and drops the request without one.",
+          "version": {
+            "version_type_tag": "world",
+            "version_type": {
+              "world_version_tag": "specific",
+              "versions": [
+                {
+                  "major": 3,
+                  "minor": 3,
+                  "patch": 5,
+                  "build": null
+                }
+              ]
+            }
+          }
+        },
+        "tests": [
+          {
+            "subject": "CMSG_REPOP_REQUEST",
+            "members": [
+              {
+                "variable_name": "unknown",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              5,
+              90,
+              1,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 3,
+                      "minor": 3,
+                      "patch": 5,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/client_set/cmsg_repop_request.wowm",
+              "start_position": 12,
+              "end_position": 20
+            }
+          }
+        ],
+        "file_info": {
+          "file_name": "wow_message_parser/wowm/world/client_set/cmsg_repop_request.wowm",
+          "start_position": 5,
+          "end_position": 10
+        },
+        "only_has_io_error": true,
+        "has_manual_size_field": false,
+        "manual_size_subtraction": null,
+        "prepared_objects": [
+          {
+            "name": "unknown",
+            "is_elseif_flag": false,
+            "enum_part_of_separate_statements": false
+          }
+        ],
         "optional": null
       },
       {
@@ -628017,7 +628121,7 @@
         },
         "sizes": {
           "constant_sized": false,
-          "minimum_size": 5,
+          "minimum_size": 1,
           "maximum_size": 25
         },
         "members": [
@@ -628245,6 +628349,21 @@
                     "used_in_if": false,
                     "tags": {}
                   }
+                },
+                {
+                  "struct_member_tag": "Definition",
+                  "struct_member_content": {
+                    "name": "unknown",
+                    "data_type": {
+                      "data_type_tag": "Integer",
+                      "integer_type": "U32"
+                    },
+                    "constant_value": null,
+                    "used_as_size_in": null,
+                    "size_of_fields_before_size": null,
+                    "used_in_if": false,
+                    "tags": {}
+                  }
                 }
               ],
               "else_if_statements": [],
@@ -628286,24 +628405,10 @@
               "part_of_separate_if_statement": false,
               "is_else_if_flag": false
             }
-          },
-          {
-            "struct_member_tag": "Definition",
-            "struct_member_content": {
-              "name": "unknown",
-              "data_type": {
-                "data_type_tag": "Integer",
-                "integer_type": "U32"
-              },
-              "constant_value": null,
-              "used_as_size_in": null,
-              "size_of_fields_before_size": null,
-              "used_in_if": false,
-              "tags": {}
-            }
           }
         ],
         "tags": {
+          "comment": "AzerothCore sends the result alone when there is no corpse.",
           "version": {
             "version_type_tag": "world",
             "version_type": {
@@ -628319,11 +628424,56 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "MSG_CORPSE_QUERY_Server",
+            "members": [
+              {
+                "variable_name": "result",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "0",
+                    "original_string": "NOT_FOUND"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              3,
+              22,
+              2,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 3,
+                      "minor": 3,
+                      "patch": 5,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/queries/msg_corpse_query_server.wowm",
+              "start_position": 33,
+              "end_position": 41
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/queries/msg_corpse_query_server.wowm",
           "start_position": 19,
-          "end_position": 29
+          "end_position": 30
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -628349,17 +628499,17 @@
                   "name": "position",
                   "is_elseif_flag": false,
                   "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "unknown",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
                 }
               ]
             },
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false,
             "definer_type": "Enum"
-          },
-          {
-            "name": "unknown",
-            "is_elseif_flag": false,
-            "enum_part_of_separate_statements": false
           }
         ],
         "optional": null

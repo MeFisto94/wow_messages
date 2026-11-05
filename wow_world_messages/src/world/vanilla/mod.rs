@@ -443,7 +443,7 @@ pub use crate::shared::cmsg_read_item_vanilla_tbc_wrath::*;
 pub use crate::shared::cmsg_reclaim_corpse_vanilla_tbc_wrath::*;
 pub(crate) mod cmsg_repair_item;
 pub use cmsg_repair_item::*;
-pub use crate::shared::cmsg_repop_request_vanilla_tbc_wrath::*;
+pub use crate::shared::cmsg_repop_request_vanilla_tbc::*;
 pub use crate::shared::cmsg_request_account_data_vanilla_tbc_wrath::*;
 pub use crate::shared::cmsg_request_party_member_stats_vanilla_tbc_wrath::*;
 pub use crate::shared::cmsg_request_pet_info_vanilla_tbc_wrath::*;

@@ -552,7 +552,7 @@ pub use crate::shared::cmsg_read_item_vanilla_tbc_wrath::*;
 pub use crate::shared::cmsg_realm_split_tbc_wrath::*;
 pub use crate::shared::cmsg_reclaim_corpse_vanilla_tbc_wrath::*;
 pub use crate::shared::cmsg_repair_item_tbc_wrath::*;
-pub use crate::shared::cmsg_repop_request_vanilla_tbc_wrath::*;
+pub use crate::shared::cmsg_repop_request_vanilla_tbc::*;
 pub(crate) mod cmsg_report_pvp_afk;
 pub use cmsg_report_pvp_afk::*;
 pub use crate::shared::cmsg_request_account_data_vanilla_tbc_wrath::*;
