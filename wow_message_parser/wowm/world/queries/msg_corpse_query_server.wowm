@@ -22,8 +22,19 @@ smsg MSG_CORPSE_QUERY_Server = 0x0216 {
         Map map;
         Vector3d position;
         Map corpse_map;
+        u32 unknown;
     }
-    u32 unknown;
 } {
+    versions = "3.3.5";
+    comment = "AzerothCore sends the result alone when there is no corpse.";
+}
+
+test MSG_CORPSE_QUERY_Server {
+    result = NOT_FOUND;
+} [
+    0x00, 0x03, /* size */
+    0x16, 0x02, /* opcode */
+    0x00, /* result */
+] {
     versions = "3.3.5";
 }

@@ -160,7 +160,7 @@ pub enum ClientOpcodeMessage {
     CMSG_INSTANCE_LOCK_RESPONSE(CMSG_INSTANCE_LOCK_RESPONSE),
     CMSG_ATTACKSWING(CMSG_ATTACKSWING),
     CMSG_ATTACKSTOP,
-    CMSG_REPOP_REQUEST,
+    CMSG_REPOP_REQUEST(CMSG_REPOP_REQUEST),
     CMSG_RESURRECT_RESPONSE(Box<CMSG_RESURRECT_RESPONSE>),
     CMSG_LOOT(CMSG_LOOT),
     CMSG_LOOT_MONEY,
@@ -606,7 +606,7 @@ impl ClientOpcodeMessage {
             0x013F => Ok(Self::CMSG_INSTANCE_LOCK_RESPONSE(<CMSG_INSTANCE_LOCK_RESPONSE as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x0141 => Ok(Self::CMSG_ATTACKSWING(<CMSG_ATTACKSWING as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x0142 => crate::util::assert_empty(body_size, opcode, "CMSG_ATTACKSTOP").map(|_| Self::CMSG_ATTACKSTOP),
-            0x015A => crate::util::assert_empty(body_size, opcode, "CMSG_REPOP_REQUEST").map(|_| Self::CMSG_REPOP_REQUEST),
+            0x015A => Ok(Self::CMSG_REPOP_REQUEST(<CMSG_REPOP_REQUEST as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x015C => Ok(Self::CMSG_RESURRECT_RESPONSE(Box::new(<CMSG_RESURRECT_RESPONSE as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x015D => Ok(Self::CMSG_LOOT(<CMSG_LOOT as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x015E => crate::util::assert_empty(body_size, opcode, "CMSG_LOOT_MONEY").map(|_| Self::CMSG_LOOT_MONEY),
@@ -1120,7 +1120,7 @@ impl ClientOpcodeMessage {
             Self::CMSG_INSTANCE_LOCK_RESPONSE(c) => c.write_encrypted_client(w, e),
             Self::CMSG_ATTACKSWING(c) => c.write_encrypted_client(w, e),
             Self::CMSG_ATTACKSTOP => CMSG_ATTACKSTOP{}.write_encrypted_client(w, e),
-            Self::CMSG_REPOP_REQUEST => CMSG_REPOP_REQUEST{}.write_encrypted_client(w, e),
+            Self::CMSG_REPOP_REQUEST(c) => c.write_encrypted_client(w, e),
             Self::CMSG_RESURRECT_RESPONSE(c) => c.write_encrypted_client(w, e),
             Self::CMSG_LOOT(c) => c.write_encrypted_client(w, e),
             Self::CMSG_LOOT_MONEY => CMSG_LOOT_MONEY{}.write_encrypted_client(w, e),
@@ -1567,7 +1567,7 @@ impl ClientOpcodeMessage {
             Self::CMSG_INSTANCE_LOCK_RESPONSE(c) => c.write_unencrypted_client(w),
             Self::CMSG_ATTACKSWING(c) => c.write_unencrypted_client(w),
             Self::CMSG_ATTACKSTOP => CMSG_ATTACKSTOP{}.write_unencrypted_client(w),
-            Self::CMSG_REPOP_REQUEST => CMSG_REPOP_REQUEST{}.write_unencrypted_client(w),
+            Self::CMSG_REPOP_REQUEST(c) => c.write_unencrypted_client(w),
             Self::CMSG_RESURRECT_RESPONSE(c) => c.write_unencrypted_client(w),
             Self::CMSG_LOOT(c) => c.write_unencrypted_client(w),
             Self::CMSG_LOOT_MONEY => CMSG_LOOT_MONEY{}.write_unencrypted_client(w),
@@ -2014,7 +2014,7 @@ impl ClientOpcodeMessage {
             Self::CMSG_INSTANCE_LOCK_RESPONSE(c) => c.tokio_write_encrypted_client(w, e).await,
             Self::CMSG_ATTACKSWING(c) => c.tokio_write_encrypted_client(w, e).await,
             Self::CMSG_ATTACKSTOP => CMSG_ATTACKSTOP{}.tokio_write_encrypted_client(w, e).await,
-            Self::CMSG_REPOP_REQUEST => CMSG_REPOP_REQUEST{}.tokio_write_encrypted_client(w, e).await,
+            Self::CMSG_REPOP_REQUEST(c) => c.tokio_write_encrypted_client(w, e).await,
             Self::CMSG_RESURRECT_RESPONSE(c) => c.tokio_write_encrypted_client(w, e).await,
             Self::CMSG_LOOT(c) => c.tokio_write_encrypted_client(w, e).await,
             Self::CMSG_LOOT_MONEY => CMSG_LOOT_MONEY{}.tokio_write_encrypted_client(w, e).await,
@@ -2461,7 +2461,7 @@ impl ClientOpcodeMessage {
             Self::CMSG_INSTANCE_LOCK_RESPONSE(c) => c.tokio_write_unencrypted_client(w).await,
             Self::CMSG_ATTACKSWING(c) => c.tokio_write_unencrypted_client(w).await,
             Self::CMSG_ATTACKSTOP => CMSG_ATTACKSTOP{}.tokio_write_unencrypted_client(w).await,
-            Self::CMSG_REPOP_REQUEST => CMSG_REPOP_REQUEST{}.tokio_write_unencrypted_client(w).await,
+            Self::CMSG_REPOP_REQUEST(c) => c.tokio_write_unencrypted_client(w).await,
             Self::CMSG_RESURRECT_RESPONSE(c) => c.tokio_write_unencrypted_client(w).await,
             Self::CMSG_LOOT(c) => c.tokio_write_unencrypted_client(w).await,
             Self::CMSG_LOOT_MONEY => CMSG_LOOT_MONEY{}.tokio_write_unencrypted_client(w).await,
@@ -2908,7 +2908,7 @@ impl ClientOpcodeMessage {
             Self::CMSG_INSTANCE_LOCK_RESPONSE(c) => c.astd_write_encrypted_client(w, e).await,
             Self::CMSG_ATTACKSWING(c) => c.astd_write_encrypted_client(w, e).await,
             Self::CMSG_ATTACKSTOP => CMSG_ATTACKSTOP{}.astd_write_encrypted_client(w, e).await,
-            Self::CMSG_REPOP_REQUEST => CMSG_REPOP_REQUEST{}.astd_write_encrypted_client(w, e).await,
+            Self::CMSG_REPOP_REQUEST(c) => c.astd_write_encrypted_client(w, e).await,
             Self::CMSG_RESURRECT_RESPONSE(c) => c.astd_write_encrypted_client(w, e).await,
             Self::CMSG_LOOT(c) => c.astd_write_encrypted_client(w, e).await,
             Self::CMSG_LOOT_MONEY => CMSG_LOOT_MONEY{}.astd_write_encrypted_client(w, e).await,
@@ -3355,7 +3355,7 @@ impl ClientOpcodeMessage {
             Self::CMSG_INSTANCE_LOCK_RESPONSE(c) => c.astd_write_unencrypted_client(w).await,
             Self::CMSG_ATTACKSWING(c) => c.astd_write_unencrypted_client(w).await,
             Self::CMSG_ATTACKSTOP => CMSG_ATTACKSTOP{}.astd_write_unencrypted_client(w).await,
-            Self::CMSG_REPOP_REQUEST => CMSG_REPOP_REQUEST{}.astd_write_unencrypted_client(w).await,
+            Self::CMSG_REPOP_REQUEST(c) => c.astd_write_unencrypted_client(w).await,
             Self::CMSG_RESURRECT_RESPONSE(c) => c.astd_write_unencrypted_client(w).await,
             Self::CMSG_LOOT(c) => c.astd_write_unencrypted_client(w).await,
             Self::CMSG_LOOT_MONEY => CMSG_LOOT_MONEY{}.astd_write_unencrypted_client(w).await,
@@ -3781,7 +3781,6 @@ impl ClientOpcodeMessage {
             Self::CMSG_CAST_SPELL(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::CMSG_DELETEEQUIPMENT_SET(c) => crate::Message::to_test_case_string(c),
             Self::CMSG_INSTANCE_LOCK_RESPONSE(c) => crate::Message::to_test_case_string(c),
-            Self::CMSG_REPOP_REQUEST => crate::Message::to_test_case_string(&CMSG_REPOP_REQUEST{}),
             Self::CMSG_RESURRECT_RESPONSE(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::CMSG_DUEL_ACCEPTED(c) => crate::Message::to_test_case_string(c),
             Self::CMSG_DUEL_CANCELLED(c) => crate::Message::to_test_case_string(c),
@@ -4186,7 +4185,7 @@ impl ClientOpcodeMessage {
             Self::CMSG_INSTANCE_LOCK_RESPONSE(_) => "CMSG_INSTANCE_LOCK_RESPONSE",
             Self::CMSG_ATTACKSWING(_) => "CMSG_ATTACKSWING",
             Self::CMSG_ATTACKSTOP => "CMSG_ATTACKSTOP",
-            Self::CMSG_REPOP_REQUEST => "CMSG_REPOP_REQUEST",
+            Self::CMSG_REPOP_REQUEST(_) => "CMSG_REPOP_REQUEST",
             Self::CMSG_RESURRECT_RESPONSE(_) => "CMSG_RESURRECT_RESPONSE",
             Self::CMSG_LOOT(_) => "CMSG_LOOT",
             Self::CMSG_LOOT_MONEY => "CMSG_LOOT_MONEY",
@@ -4635,7 +4634,7 @@ impl std::fmt::Display for ClientOpcodeMessage {
             ClientOpcodeMessage::CMSG_INSTANCE_LOCK_RESPONSE(_) => "CMSG_INSTANCE_LOCK_RESPONSE",
             ClientOpcodeMessage::CMSG_ATTACKSWING(_) => "CMSG_ATTACKSWING",
             ClientOpcodeMessage::CMSG_ATTACKSTOP => "CMSG_ATTACKSTOP",
-            ClientOpcodeMessage::CMSG_REPOP_REQUEST => "CMSG_REPOP_REQUEST",
+            ClientOpcodeMessage::CMSG_REPOP_REQUEST(_) => "CMSG_REPOP_REQUEST",
             ClientOpcodeMessage::CMSG_RESURRECT_RESPONSE(_) => "CMSG_RESURRECT_RESPONSE",
             ClientOpcodeMessage::CMSG_LOOT(_) => "CMSG_LOOT",
             ClientOpcodeMessage::CMSG_LOOT_MONEY => "CMSG_LOOT_MONEY",
@@ -5831,8 +5830,8 @@ impl From<CMSG_ATTACKSTOP> for ClientOpcodeMessage {
 }
 
 impl From<CMSG_REPOP_REQUEST> for ClientOpcodeMessage {
-    fn from(_: CMSG_REPOP_REQUEST) -> Self {
-        Self::CMSG_REPOP_REQUEST
+    fn from(c: CMSG_REPOP_REQUEST) -> Self {
+        Self::CMSG_REPOP_REQUEST(c)
     }
 }
 
@@ -12139,7 +12138,6 @@ impl ServerOpcodeMessage {
             Self::SMSG_UPDATE_ACCOUNT_DATA(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_GMTICKET_GETTICKET(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_UPDATE_INSTANCE_ENCOUNTER_UNIT(c) => crate::Message::to_test_case_string(c.as_ref()),
-            Self::MSG_CORPSE_QUERY(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_GMTICKET_DELETETICKET(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_CHAT_WRONG_FACTION => crate::Message::to_test_case_string(&SMSG_CHAT_WRONG_FACTION{}),
             Self::SMSG_GMTICKET_SYSTEMSTATUS(c) => crate::Message::to_test_case_string(c),
