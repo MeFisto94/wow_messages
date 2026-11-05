@@ -1,6 +1,6 @@
 use std::io::{Read, Write};
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/client_set/cmsg_repop_request.wowm:3`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/client_set/cmsg_repop_request.wowm#L3):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/client_set/cmsg_repop_request.wowm:1`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/client_set/cmsg_repop_request.wowm#L1):
 /// ```text
 /// cmsg CMSG_REPOP_REQUEST = 0x015A {
 /// }
@@ -53,7 +53,7 @@ impl crate::Message for CMSG_REPOP_REQUEST {
 
 
         writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1 2 3".to_string())).unwrap();
+        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1 2".to_string())).unwrap();
         writeln!(s, "}}\n").unwrap();
 
         Some(s)
@@ -78,7 +78,4 @@ impl crate::vanilla::ClientMessage for CMSG_REPOP_REQUEST {}
 
 #[cfg(feature = "tbc")]
 impl crate::tbc::ClientMessage for CMSG_REPOP_REQUEST {}
-
-#[cfg(feature = "wrath")]
-impl crate::wrath::ClientMessage for CMSG_REPOP_REQUEST {}
 

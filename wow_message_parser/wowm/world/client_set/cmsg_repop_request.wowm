@@ -1,4 +1,20 @@
-#tag_all versions "1 2 3";
+cmsg CMSG_REPOP_REQUEST = 0x015A {} {
+    versions = "1 2";
+}
 
-cmsg CMSG_REPOP_REQUEST = 0x015A {}
+cmsg CMSG_REPOP_REQUEST = 0x015A {
+    u8 unknown;
+} {
+    versions = "3.3.5";
+    comment = "AzerothCore skips a byte before it releases the spirit, and drops the request without one.";
+}
 
+test CMSG_REPOP_REQUEST {
+    unknown = 0;
+} [
+    0x00, 0x05, /* size */
+    0x5A, 0x01, 0x00, 0x00, /* opcode */
+    0x00, /* unknown */
+] {
+    versions = "3.3.5";
+}
